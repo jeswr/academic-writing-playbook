@@ -1,0 +1,93 @@
+# Academic writing playbook
+
+A reusable method for writing research papers with language-model help, built and tested while
+writing a computer science vision paper for a magazine-style venue. It covers how to get from raw
+notes to a submitted draft without the prose drifting into vague, repetitive, overclaimed text,
+which is what repeated rounds of model rewriting tend to produce.
+
+The playbook is meant to be dropped into any paper project and improved over time. Rules that
+prove useful on one paper and are not specific to it get promoted here (see
+[Iterating on the playbook](#iterating-on-the-playbook)).
+
+## The method in one paragraph
+
+Agree the **structure** before any prose: a bullet-point document holding the paper's one claim,
+its section outline and a log of every decision the authors make. A strong writer model then
+**generates the whole paper from the structure**, guided by three living style files: a
+**venue style guide**, a **terminology** document (one concept, one term) and a **words-to-cut**
+dictionary. Comments on a draft never patch the prose: they go back into the structure, and the
+paper is regenerated from scratch. Only when content has settled does the work switch to
+**precision editing**: a ledger-based sharpening pass, line edits labelled by rule, and **cold
+critique from a model from a different vendor**, repeated until the critic finds nothing worth
+cutting. References and length come last. Every working draft is published where reviewers can
+read and comment on it.
+
+## What is in here
+
+| Path | What it is |
+|---|---|
+| [`WORKFLOW.md`](WORKFLOW.md) | The end-to-end process, stage by stage, with who does what and which file each stage reads and writes. Start here. |
+| [`rules/prose-rules.md`](rules/prose-rules.md) | The writing rules: terms, concision, precision, argument flow, front matter, register. Each has a reason and a check you can run. |
+| [`rules/editing-module.md`](rules/editing-module.md) | The precision-editing module: claim ledger, structural cut, rule-labelled line edits, cold critique, triage. Applies only to editing prose, not drafting. |
+| [`rules/sharpening-pass.md`](rules/sharpening-pass.md) | A mechanical pass that makes one section as short as possible with the same meaning, verified by a before-and-after ledger. |
+| [`rules/review-rounds.md`](rules/review-rounds.md) | How review rounds run: cross-model critique, author comments, co-author feedback, and how each is folded back in. |
+| [`templates/`](templates/) | Blank, annotated starting points for the per-paper files: structure, terminology, words-to-cut, venue style guide, author-edits log, raw-context folder, drafting brief, draft notes. |
+| [`prompts/`](prompts/) | Copy-paste prompts for each model step: structure draft, full rewrite, venue calibration, cold critic, language review, critique triage, comment intake. |
+| [`tools/`](tools/) | `check_lengths.py` (sentence, paragraph and section measures against targets) and `searches.sh` (grep for banned and vague patterns). |
+| [`skills/academic-writing/SKILL.md`](skills/academic-writing/SKILL.md) | A Claude skill that routes paper work through this playbook. |
+| [`CLAUDE-snippet.md`](CLAUDE-snippet.md) | A short block to paste into a project's `CLAUDE.md` or `AGENTS.md`. |
+| [`examples/`](examples/) | Worked examples: a sharpening pass, before-and-after edits, and a filled-in decision log entry. |
+
+## Using it in a paper project
+
+1. **Bring the playbook in.** Either add it as a git submodule (`git submodule add
+   https://github.com/jeswr/academic-writing-playbook writing-playbook`) or copy the folders you
+   need. A submodule keeps the project pinned to a version and lets you pull improvements.
+2. **Create the per-paper files** by copying from `templates/` into the paper's folder:
+
+   ```
+   paper/
+     structure.md          # from templates/structure.md
+     style/
+       style-guide.md      # from templates/venue-style-guide.md
+       terminology.md      # from templates/terminology.md
+       tightenings.md      # from templates/tightenings.md (the words-to-cut list)
+     raw-context/
+       README.md           # from templates/raw-context-README.md
+       author-edits.md     # from templates/author-edits.md
+     drafts/YYYY-MM-DD/    # one folder per generated draft: paper.md, notes.md, BRIEF.md
+   ```
+
+3. **Point your agent at it.** Paste [`CLAUDE-snippet.md`](CLAUDE-snippet.md) into the project's
+   `CLAUDE.md`, or install the skill by copying `skills/academic-writing/` into the project's
+   `.claude/skills/` (or your personal skills folder).
+4. **Follow [`WORKFLOW.md`](WORKFLOW.md)** from Stage 0.
+
+## Model roles
+
+The method assigns roles, not products. What we used, and why:
+
+| Role | What it does | What we used |
+|---|---|---|
+| Writer | Generates structures and full drafts from scratch; writes the style files | Claude Fable, at its highest effort setting |
+| Orchestrator | Keeps the files current, folds in comments, runs the scripts, publishes drafts, handles small edits | Claude Opus |
+| Cold critic | Reviews a revised section against the author's facts and reports only; never rewrites | GPT-6.2 Astra at Ultra effort, in a fresh chat |
+| Language reviewer | A second, independent read of wording and clarity | GPT-6.1 Sol and GPT-6.2 Astra |
+
+The one firm principle is that **the critic comes from a different vendor than the writer**. Two
+models from one family share blind spots; a critic from another family catches overclaims and
+drift that the writer cannot see in its own text.
+
+## Iterating on the playbook
+
+- Each paper keeps its own copies of the style guide, terminology and words-to-cut files. Those
+  copies fill with paper-specific entries.
+- When a rule or a words-to-cut entry turns out to be general, open a pull request here that adds
+  it in generic form, with one example. Record it in [`CHANGELOG.md`](CHANGELOG.md).
+- When a rule proves wrong, do not delete it silently: mark it withdrawn with the reason, so
+  older logs that cite it still make sense.
+
+## Licence
+
+Text is licensed under [CC BY 4.0](LICENSE). The scripts in `tools/` are also available under the
+MIT licence ([`tools/LICENSE`](tools/LICENSE)).

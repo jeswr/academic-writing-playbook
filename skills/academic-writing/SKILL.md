@@ -1,0 +1,48 @@
+---
+name: academic-writing
+description: Use when drafting, restructuring, rewriting, editing, tightening or critiquing a research paper or a section of one; routes the work through the academic writing playbook (structure first, regenerate from structure, style files, cross-vendor critique).
+---
+
+# Academic writing playbook
+
+This skill applies the method in https://github.com/jeswr/academic-writing-playbook. If the
+playbook is in the project (as a submodule, often `writing-playbook/`), read files from there;
+otherwise fetch them from GitHub.
+
+## First, work out which phase the paper is in
+
+1. **Content and structure** (the claim, sections or evidence are still moving): changes go into
+   the paper's `structure.md`, and full drafts are regenerated from it. Read `WORKFLOW.md`
+   Stages 1 to 7.
+2. **Wording** (content has settled; the author asks to edit, tighten, revise, cut or critique
+   prose): read `rules/editing-module.md` completely and follow it exactly, with
+   `rules/sharpening-pass.md` for line edits.
+3. **References and length** (wording is settled): `WORKFLOW.md` Stage 9.
+
+If unsure, ask the author which phase they are in. Do not polish prose while content is moving,
+and do not raise length or reference-cap decisions before Stage 9.
+
+## Files to read before writing anything
+
+In the paper's folder, if they exist: `structure.md` (the source of truth; its decision log wins
+over its outline), `style/style-guide.md`, `style/terminology.md`, `style/tightenings.md` (words
+to cut), `raw-context/author-edits.md` (the author's own wording; reuse it). If they do not exist
+and the task is more than a one-off edit, offer to create them from the playbook's `templates/`.
+
+## Rules that always apply
+
+- Never patch a draft for a content change: record the change in the structure, then regenerate
+  the whole paper from scratch with the strongest writer model at its highest effort, using the
+  previous draft only as a store of facts.
+- Add no claim, number or citation the author has not given. Never weaken a limitation.
+- No `[cite: ...]` placeholders in a draft the author reads; unverified facts get
+  `[check: reason]`. Verify new references with a lookup tool.
+- One concept, one term (the terminology file decides). One idea per sentence; one point per
+  paragraph, stated first. Plain words. Never count problems; name them.
+- Changes the author asks for in a shared document go in as suggestions, never direct edits.
+- Critique comes from a model from a different vendor than the writer, in a fresh chat
+  (`prompts/cold-critic.md`, `prompts/language-review.md`); triage findings with
+  `prompts/apply-critique.md`.
+- Publish every working draft where reviewers can read and comment on it.
+- Log every hand edit the author makes in `raw-context/author-edits.md`, and every recurring wordy
+  pattern in `style/tightenings.md`. If a new rule is general, suggest adding it to the playbook.
