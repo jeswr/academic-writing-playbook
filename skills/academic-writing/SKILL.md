@@ -26,7 +26,8 @@ and do not raise length or reference-cap decisions before Stage 9.
 
 In the paper's folder, if they exist: `structure.md` (the source of truth; its decision log wins
 over its outline), `style/style-guide.md`, `style/terminology.md`, `style/tightenings.md` (words
-to cut), `raw-context/author-edits.md` (the author's own wording; reuse it). If they do not exist
+to cut), `style/language-violations.md` (types of English slip to avoid), `raw-context/author-edits.md`
+(the author's own wording; reuse it). If they do not exist
 and the task is more than a one-off edit, offer to create them from the playbook's `templates/`.
 
 ## Rules that always apply
@@ -40,9 +41,14 @@ and the task is more than a one-off edit, offer to create them from the playbook
 - One concept, one term (the terminology file decides). One idea per sentence; one point per
   paragraph, stated first. Plain words. Never count problems; name them.
 - Changes the author asks for in a shared document go in as suggestions, never direct edits.
+- After every full rewrite, before publishing, run the language review
+  (`prompts/language-review.md`): a pass against `style/language-violations.md`, then a review by
+  a model from a different vendor in a fresh context, as a bare API call where possible
+  (`tools/llm_call.py`). Grow the record with every new kind of slip.
 - Critique comes from a model from a different vendor than the writer, in a fresh chat
-  (`prompts/cold-critic.md`, `prompts/language-review.md`); triage findings with
-  `prompts/apply-critique.md`.
-- Publish every working draft where reviewers can read and comment on it.
+  (`prompts/cold-critic.md`); triage findings with `prompts/apply-critique.md`.
+- Publish every working draft where reviewers can read and comment on it. Check a shared document
+  for open comments before writing to it, and tell the author about them; add a new tab or
+  version, never replace one.
 - Log every hand edit the author makes in `raw-context/author-edits.md`, and every recurring wordy
   pattern in `style/tightenings.md`. If a new rule is general, suggest adding it to the playbook.

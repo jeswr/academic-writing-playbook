@@ -3,6 +3,55 @@
 Record each change to the playbook: what changed, why, and which paper it came from. Never
 renumber rules or words-to-cut IDs; mark withdrawn ones instead.
 
+## 1.1.0 (6 December 2026)
+
+Techniques added since 1.0.0 during work on the same vision paper, generalised:
+
+- **Language review after every rewrite** (new Stage 6a in `WORKFLOW.md`): the orchestrator's pass
+  against the paper's language-violations record, then an independent review by a model from
+  another vendor in a fresh context, then triage, then publishing. Each draft's reports are kept
+  in `style/language-reviews/<date>/`. Added because fluent rewrites still carried grammar and
+  logic slips (a verb used with the wrong object; a list that dropped one of its promised parts).
+- **`templates/language-violations.md`**: a starter record of 63 types of English-language slip
+  in five families (G grammar, M meaning and logic, T terms and words, S sentence shape,
+  P paragraphs), each with What, Spot and an invented example, several drawn from named writing
+  frameworks. Rules for using it: error or clarity, one rewrite per sentence, a fix never changes
+  a claim, grow it and never renumber.
+- **`prompts/language-review.md` rewritten**: part A (the orchestrator's pass) and part B (the
+  other-vendor review against the record, asking for new slips, disagreements with the record,
+  taxonomy gaps from named frameworks, and the top five changes). The earlier prompt stays for a
+  first draft with no record yet, with a grammar item added.
+- **Bare API calls for reviews and rewrites**: `tools/llm_call.py` sends a brief and files in one
+  call with no coding-agent harness, refuses to fall back to another model, and logs tokens and
+  estimated cost for every call.
+- **Rewrites while the author comments**: comments that arrive during a rewrite go into the
+  structure at once, and the brief tells the writer to reread the structure before it finishes.
+  The brief's reading list adds the language-violations record and the last review lists; the
+  writer's final rereads add a sentence-by-sentence check against the record and a move-by-move
+  check of parallel subsections.
+- **Move template for parallel subsections** (Stage 4, `templates/structure.md`, R12): a fixed
+  sequence of moves every parallel subsection makes, checked move by move before release.
+- **Decision-log sub-bullets**: a REVISED, RECONCILED or "wording fix" sub-bullet overrides its
+  parent entry.
+- **Publishing to shared documents**: check for comments before every write and tell the author
+  about open ones; add a new tab per draft, never replace one; keep a reading-order tab; keep a
+  living formatting-preferences file per document (`templates/formatting-preferences.md`); keep
+  private material out of link-shared documents.
+- **Cut lists**: in Stage 9 the writer proposes ranked cut lists with words saved per cut
+  (`templates/draft-notes.md`, section e2), the author picks, and no decided point is dropped to
+  reach a target. Page counts are estimated in the venue's template.
+- **Submission documents** (Stage 10): cover letters and statements follow the paper's own method;
+  the AI-use disclosure is drafted from the project's records with model versions; a short
+  next-steps plan sets the last review window.
+- **New prose rules** R25 (a figure or table illustrates; it is not the thing), R26 (codes from an
+  outside list are named every time), R27 (software and websites are linked, not cited, where the
+  venue allows), R28 (a running example tags what it demonstrates, inline). New standing rule: no
+  gender for a person in a running example who has not been given one.
+- Stronger wording, same practice: the writer runs at its highest effort on every rewrite.
+
+Already in 1.0.0 and unchanged: the author-edits log reused by each rewrite, and changes asked
+for in document comments made as suggestions, never direct edits.
+
 ## 1.0.0 (30 November 2026)
 
 First version, collected from the work on a computer science vision paper (October to November

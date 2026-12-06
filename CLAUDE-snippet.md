@@ -18,11 +18,17 @@ any work on the paper.
   `writing-playbook/templates/drafting-brief.md`. Output to `paper/drafts/<date>/`.
 - Editing, tightening, revising, cutting or critiquing prose: read
   `writing-playbook/rules/editing-module.md` completely and follow it exactly.
-- Critique and language review come from a model from a different vendor than the writer, in a
-  fresh chat (`writing-playbook/prompts/`).
+- After every full rewrite and before publishing: a language review. First a pass against
+  `paper/style/language-violations.md`, then a review by a model from a different vendor in a
+  fresh context, as a bare API call where possible (`writing-playbook/prompts/language-review.md`).
+  Add every new kind of slip to the record. Critique also comes from another vendor's model.
+- Comments the author makes while a rewrite runs go into the structure at once; the writer
+  rereads the structure before it finishes.
 - Order of work: content and structure, then wording, then references and length. Do not raise
   length or reference-cap decisions while content is moving.
 - No `[cite: ...]` placeholders; unverified facts get `[check: reason]`.
-- Publish every working draft to <where reviewers read it>.
+- Publish every working draft to <where reviewers read it>. Before writing to a shared document,
+  check it for comments and tell the author about any that are open; add a new tab or version,
+  never replace one; follow its `paper/style/formatting-<document>.md`.
 - Venue: <name, article type, limits>. Spelling: <US/UK>. Never mention: <names, clients, results>.
 ```

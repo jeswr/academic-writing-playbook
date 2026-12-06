@@ -26,7 +26,7 @@ Style guide:
 3. Record what the articles do: openings, where the thesis appears, signposting, paragraph and
    sentence shape, how terms are defined, use of "we", headings, captions, hedging, numbers.
 4. Diagnose the draft against the sample. Name the repeated facts with every location.
-5. Write rules R1 to R24 from prose-rules.md, adapted to this paper, each with a check and
+5. Write rules R1 to R28 from prose-rules.md, adapted to this paper, each with a check and
    before-and-after pairs quoted from the draft. Set the targets from the sample.
 6. Add a table reconciling the author's standing rules with the sample: which wins, and how.
 7. End with the checklist and the searches.
@@ -44,6 +44,12 @@ Tightenings:
 - Replace generic examples with real sentences from the draft. Add an entry for every wordy
   pattern that recurs at least twice. Each entry has Find, Replace with, Example and Condition.
 - List what must not be tightened.
+
+Language violations:
+- Start from templates/language-violations.md. Keep its IDs.
+- Read the draft against each entry and replace invented examples with real sentences from the
+  draft wherever the draft commits the slip, each with its location and a fix that keeps the
+  claim.
 
 Rules: every "after" illustrates one rule and adds no fact. Mark anything taken from a search
 excerpt rather than the page itself as "(excerpt)". Return a short summary and the list of term
