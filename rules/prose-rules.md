@@ -34,6 +34,8 @@ These held throughout and override any rule below that seems to conflict.
 - **"Model" is ambiguous in computing.** Define "language model" once, early (for example "a large
   language model or a similar non-deterministic system"), and never write bare "model" where it
   could be read as a data model or a theoretical model.
+- **Do not infer gender.** A person in a running example who has no stated pronoun is referred
+  to by name (or "they"), never "he" or "she" guessed from the name.
 - **Never count the problems.** Name them. Counts of properties, steps, runs or calls are fine.
 - **Register: precise, mature, measured.** Define terms before use, state claims at the strength
   the evidence supports, and leave out conversational asides, rhetorical questions and slogans.
@@ -122,6 +124,9 @@ only if it shows what the first cannot.
 **R12. Parallel sections share an order, not a sentence.** When several subsections cover
 parallel items, give them one order of content but no shared frame: no opening word or frame
 appears in more than about a third of them. A repeated frame reads as a form being filled in.
+Write the shared order down as a move template in the structure
+([workflow, Stage 4](../WORKFLOW.md#stage-4-agree-the-structure)) and check each subsection
+against it, move by move, before a draft goes out.
 
 - Example (vision paper): "Today" opened eight of ten subsections and "What is missing is"
   appeared in six. Both went.
@@ -241,6 +246,28 @@ the reader needs to decode it (symbols, units). Method detail goes in the text, 
 is a term from the terminology document. A heading has at most six words, is a noun phrase or a
 claim true on its own, has no question and no colon, and headings at one level share a form.
 Never narrate a table in the text; state what it shows.
+
+**R25. A figure or table illustrates; it is not the thing.** Write "the architecture shown in
+Figure 1" or "the failures in Table 1", never "Figure 1 checks each message" or "the stores of
+Figure 1". The figure shows a design; the design does the work.
+
+- Check: search for "Figure" and "Table" as the subject of a verb other than "shows", "lists" or
+  "summarises".
+
+**R26. Codes from an outside list are named every time.** When the paper uses identifiers from
+an external taxonomy (a risk list, a weakness catalogue, a requirements list), give the name with
+the code in running text every time ("cross-site scripting (CWE-79)"), never a bare code. A table
+may use bare codes when its caption says once what they are.
+
+**R27. Software and websites are linked, not cited, where the venue allows.** A prototype, demo
+site or code repository the paper describes goes in a footnote or an inline link at its first
+mention and where the paper relies on it, rather than taking a numbered slot in a capped
+reference list. Check the venue's guidance first, and save what it says.
+
+**R28. A running example tags what it demonstrates, inline.** When a walkthrough shows the
+paper's properties or principles at work, tag each one in italics in parentheses right after the
+clause that shows it ("the server signs the receipt (*integrity*)"). Tag each once per step, at
+its clearest clause. Do not end a step with a list of the properties it showed.
 
 ## References
 

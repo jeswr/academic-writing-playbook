@@ -20,14 +20,18 @@ file about ten seconds after writing it.>
    cuts). Follow its rules and run its sharpening pass on every paragraph before you finish.
 3. `style/terminology.md`, including the updates at the end. Use its terms exactly: define each
    once at first use, then reuse it.
-4. `style/tightenings.md`. Apply every entry.
-5. `raw-context/author-edits.md`. The author's own wordings. Where one fits, use it verbatim or
+4. `style/language-violations.md`. Every sentence you write must be free of the violations it
+   lists.
+5. `style/language-reviews/<previous date>/`: the slips found in the previous draft. Where the
+   new draft keeps a sentence those reviews flagged, fix it; never reintroduce a flagged pattern.
+6. `style/tightenings.md`. Apply every entry.
+7. `raw-context/author-edits.md`. The author's own wordings. Where one fits, use it verbatim or
    with minimal change (venue spelling).
-6. `style/venue-requirements.md`.
-7. `drafts/<previous date>/paper.md`, the previous draft. Use it as the store of facts, numbers,
+8. `style/venue-requirements.md`.
+9. `drafts/<previous date>/paper.md`, the previous draft. Use it as the store of facts, numbers,
    quotations and references. **Do not edit it into the new draft**: write fresh from the
    structure, then take facts from it.
-8. As needed: `raw-context/doc-comments.md`, `raw-context/literature.md`,
+10. As needed: `raw-context/doc-comments.md`, `raw-context/literature.md`,
    `raw-context/sources-index.md`.
 
 ## What changed since the last draft
@@ -73,6 +77,11 @@ Write to `drafts/<date>/`:
    where you took the recommendation, one line each; (c) every `[check]` mark; (d) which of the
    author's wordings you reused; (e) anything the author must decide.
 
-Before finishing, reread the whole draft once against the style guide's checklist, and once as a
-reader of the venue who is not an expert in the topic. Return a summary of at most 200 words: the
+The author may still be commenting while you write; new decision-log entries can appear. Reread
+`structure.md` just before you finish and apply anything new.
+
+Work at your highest effort. Before finishing, reread the whole draft: against the style guide's
+checklist; against `style/language-violations.md`, sentence by sentence; against the move template
+in `structure.md`, move by move, for each parallel subsection; and as a reader of the venue who is
+not an expert in the topic. Return a summary of at most 200 words: the
 files written, the body word count, and anything the author must decide.

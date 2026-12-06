@@ -41,8 +41,10 @@ Every section serves this claim. A paragraph that argues something else is cut.
 <!-- Number every ruling. Later entries win over earlier ones and over the outline below.
      Status: DECIDED (the author ruled; quote and date it), PROPOSED (a recommendation awaiting the
      author), OPEN (two candidates live; the writer follows the stated recommendation), SUPERSEDED
-     (point to the replacement). Co-author or supervisor feedback goes at the top, as its own
-     block, and wins over everything older. -->
+     (point to the replacement). A sub-bullet marked REVISED, RECONCILED or "wording fix" under
+     an entry overrides its parent. Co-author or supervisor feedback goes at the top, as its own
+     block, and wins over everything older. Comments that arrive while a rewrite is running are
+     added here at once; the writer rereads this file before it finishes. -->
 
 ### Feedback from <co-author / supervisor>, <date> (wins over everything older)
 
@@ -84,9 +86,23 @@ Source: <meeting notes or comments; verbatim copy in raw-context/>.
 
 - **Purpose**: ...
 
-<!-- Repeat per section. For parallel subsections, give the shared order of content once, e.g.
-     "Each subsection: definition in one sentence; what fails today; what supplies it; what is
-     missing; who maintains or enforces it". -->
+<!-- Repeat per section. -->
+
+## Move template for parallel subsections
+
+<!-- When several subsections cover parallel items, fix the moves each makes, in order, one short
+     paragraph per move. No run-in labels and no stock opener or closer. A subsection may merge two
+     one-sentence moves but never reorders them; material that belongs to another item moves there.
+     Before release, read each subsection move by move. -->
+
+Applies to: <sections>.
+
+1. **<Definition>**: <e.g. one sentence, the term in italics, the only place it is defined.>
+2. **<Failure>**: <e.g. what goes wrong in the running example without it, at most two sentences.>
+3. **<Existing work>**: <e.g. what supplies it today, each with its status and evidence of use.>
+4. **<Gap>**: <e.g. what nothing yet supplies, or a plain statement that nothing is missing; a
+   proposal follows in the same paragraph.>
+5. **<Who must act>**: <e.g. who stands behind it and what they do, named concretely.>
 
 ## Figures and tables
 
