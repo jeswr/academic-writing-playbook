@@ -11,28 +11,41 @@ draft you can.
 All paths are under `<paper folder>`. <Any file-system cautions, e.g. network mounts: re-read a
 file about ten seconds after writing it.>
 
+## Goals (verbatim from `goals.md`)
+
+<!-- Paste goals.md here in full. Every brief carries it, so the writer and every reviewer judge
+     the draft against the same aims. -->
+
 ## Read first, in this order, completely
 
-1. `structure.md`. The source of truth. The decision log at the top wins over the outline below
-   it wherever they conflict. Entries marked DECIDED are settled. For OPEN or PROPOSED entries,
-   take the recommendation stated there.
-2. `style/style-guide.md`, including every appendix (the calibration example and the author's
+You get the master documents only. **There is no earlier draft to read**, and you must not look
+for one: every fact, number, quotation and reference is in the files below.
+
+1. `goals.md`. What the paper must achieve. Every paragraph serves a goal.
+2. `structure.md`. The source of truth for content. The decision log at the top wins over the
+   outline below it wherever they conflict. Entries marked DECIDED are settled. For OPEN or
+   PROPOSED entries, take the recommendation stated there.
+3. `skeleton.md`. The paragraph plan. Write one paragraph per unit, in order, covering its key
+   points with the evidence named, and define each first-use term where the unit says. Key points
+   are notes: write your own sentences.
+4. `raw-context/comment-register.md`. Every comment and how it was treated. Each handled row
+   must be visible in your text; each open row follows the recommendation given there.
+5. `style/style-guide.md`, including every appendix (the calibration example and the author's
    cuts). Follow its rules and run its sharpening pass on every paragraph before you finish.
-3. `style/terminology.md`, including the updates at the end. Use its terms exactly: define each
-   once at first use, then reuse it.
-4. `style/language-violations.md`. Every sentence you write must be free of the violations it
-   lists.
-5. `style/language-reviews/<previous date>/`: the slips found in the previous draft. Where the
-   new draft keeps a sentence those reviews flagged, fix it; never reintroduce a flagged pattern.
-6. `style/tightenings.md`. Apply every entry.
-7. `raw-context/author-edits.md`. The author's own wordings. Where one fits, use it verbatim or
-   with minimal change (venue spelling).
-8. `style/venue-requirements.md`.
-9. `drafts/<previous date>/paper.md`, the previous draft. Use it as the store of facts, numbers,
-   quotations and references. **Do not edit it into the new draft**: write fresh from the
-   structure, then take facts from it.
-10. As needed: `raw-context/doc-comments.md`, `raw-context/literature.md`,
-   `raw-context/sources-index.md`.
+6. `style/terminology.md`, the glossary master. Use its terms exactly: define each once at the
+   first use it records, then reuse it.
+7. `style/forbidden.md`. Run every diagnostic on your text and apply the transformation for each
+   hit.
+8. `style/language-violations.md` and `style/language-reviews/<previous date>/`. Every sentence
+   you write must be free of the violations they list.
+9. `style/tightenings.md`. Apply every entry.
+10. `raw-context/author-edits.md`. The author's own wordings. Where one fits, use it verbatim or
+    with minimal change (venue spelling).
+11. `stable-text.md`. Copy each passage byte for byte into the unit it names. Change nothing in
+    it, not even spelling.
+12. `style/venue-requirements.md`.
+13. `evidence/`: the source of every number, result and quotation. As needed:
+    `raw-context/literature.md`, `raw-context/sources-index.md`.
 
 ## What changed since the last draft
 
@@ -60,22 +73,24 @@ file about ten seconds after writing it.>
 - No `[cite: ...]` placeholders. Every source named is a formatted reference. Use
   `[check: reason]` only for a fact you could not confirm.
 - Never count problems; name them.
-- Do not invent numbers, quotations or references. Take them from the previous draft, the
-  structure or the raw-context files. Verify any new reference with a lookup tool; mark anything
-  unverified with `[check]`.
+- Do not invent numbers, quotations or references. Take them from `evidence/`, the structure,
+  the skeleton or the raw-context files. Verify any new reference with a lookup tool; mark
+  anything unverified with `[check]`.
+- A gap you cannot fill gets `[Waiting for: <what>]`, never a guess.
 
 ## Output
 
 Write to `drafts/<date>/`:
 
-1. `paper.md`: the draft, in the same layout as the previous one: `# Title`, author line,
+1. `paper.md`: the draft, in this layout: `# Title`, author line,
    `## Abstract`, `## Key points`, numbered `##` sections, figure placeholders and captions as `>`
    blocks, tables in pipe syntax, `## References`.
 2. <`online-supplement.md`: the web sources, cited as [S1], [S2], ...>
 3. <`statement.md`: any required statement, within its word limit.>
 4. `notes.md` ([template](draft-notes.md)): (a) the length-script output; (b) every OPEN point
    where you took the recommendation, one line each; (c) every `[check]` mark; (d) which of the
-   author's wordings you reused; (e) anything the author must decide.
+   author's wordings you reused; (e) anything the author must decide; (f) a coverage line for
+   every skeleton unit and every handled comment-register row: reflected, partly or missing.
 
 The author may still be commenting while you write; new decision-log entries can appear. Reread
 `structure.md` just before you finish and apply anything new.

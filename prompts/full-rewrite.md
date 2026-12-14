@@ -10,8 +10,11 @@ heading; the orchestrator then splits the files, runs the length checks, and che
 `structure.md` changed after the call started. If it did, it runs a second, smaller call that
 applies the new entries.
 
-1. Fill in [`templates/drafting-brief.md`](../templates/drafting-brief.md) and save it as
-   `drafts/<date>/BRIEF.md`.
+1. Audit the masters ([workflow](../WORKFLOW.md#master-documents)): every comment-register row
+   handled, open or superseded; every decision in the skeleton; every skeleton term in the
+   glossary. Then fill in [`templates/drafting-brief.md`](../templates/drafting-brief.md), with
+   `goals.md` pasted in verbatim, and save it as `drafts/<date>/BRIEF.md`. Give the writer no
+   path to an earlier draft.
 2. Before launching, do any reads the writer cannot do itself. A writer running in the background
    usually has no browser: if a source page is blocked from its environment, read it in the main
    session and save the text where the writer can open it.
@@ -19,8 +22,9 @@ applies the new entries.
 
 ```
 Read drafts/<date>/BRIEF.md and follow it exactly. Work at your highest effort. Write the draft
-from scratch from the structure; use the previous draft only as a store of facts, numbers,
-quotations and references. When you finish, return the summary the brief asks for.
+from scratch from the master documents it lists. Do not read any earlier draft; take every fact
+from evidence/ and the masters, and copy stable-text passages byte for byte. When you finish,
+return the summary the brief asks for.
 ```
 
    While it runs, keep recording the author's new comments in `structure.md`; the brief tells the
@@ -29,6 +33,8 @@ quotations and references. When you finish, return the summary the brief asks fo
    - run `python3 -I tools/check_lengths.py drafts/<date>/paper.md` and `tools/searches.sh
      drafts/<date>/paper.md`, and compare with the brief's targets;
    - read `notes.md`, especially the decisions it leaves for the author;
+   - check the draft against the masters: every decision and handled register row reflected,
+     every stable-text digest unchanged; anything missing goes back into the masters;
    - run the language review ([language-review.md](language-review.md)), apply the triaged
      findings and grow the language-violations record;
    - publish the draft (a new version or tab in the shared document, and the public paper page if
@@ -36,5 +42,9 @@ quotations and references. When you finish, return the summary the brief asks fo
    - tell the author it is ready, with the link, the word count and the decisions they need to
      make.
 
-Never patch a content problem in the new draft by hand. Record it in the structure for the next
+For two writers (Stage 6b), launch both with the same brief, each in its own folder
+(`drafts/<date>-a/`, `drafts/<date>-b/`), and have each draft critiqued by the other vendor's
+model.
+
+Never patch a content problem in the new draft by hand. Record it in the masters for the next
 regeneration. Small mechanical fixes (a broken reference number, a typo) are fine.

@@ -471,4 +471,4 @@ Most entries in the other families test a sentence. The entries in this family t
 
 | Version | Date | Change |
 |---|---|---|
-| 1.0 | <date> | Copied from the academic writing playbook (templates/language-violations.md, playbook version 1.1.0). |
+| 1.0 | <date> | Copied from the academic writing playbook (templates/language-violations.md, playbook version 1.2.0). |

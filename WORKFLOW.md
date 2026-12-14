@@ -12,6 +12,12 @@ polish, and do not raise those decisions with the author. Polishing prose that w
 is wasted, and length pressure applied too early cuts content before anyone has agreed what the
 content is.
 
+**Rewrite from the masters, never from the last draft.** Every full draft is generated from a
+small set of master documents (listed [below](#master-documents)), never by editing or
+transforming the previous draft. Each round's comments change the masters, and the next draft is
+written from them. This is what keeps the text anchored: a draft rewritten from a draft drifts,
+loses comments and repeats itself; a draft written from agreed masters does not.
+
 The stages below are numbered for reference. Stages 6 and 7 form a loop that runs until the
 content settles.
 
@@ -20,12 +26,14 @@ content settles.
 | 0. Set up | Orchestrator | Venue's author guidelines | Folder layout, `style/venue-requirements.md` |
 | 1. Gather raw context | Orchestrator | Every thread, document, comment and note about the paper | `raw-context/` |
 | 2. Ask the author | Orchestrator | Raw context | Numbered questions; answers saved verbatim |
+| 2a. Write the goals | Orchestrator, then author | The author's own statement of what the paper must achieve | `goals.md` |
 | 3. Map problems to solutions | Writer, then author | Raw context, answers | `raw-context/problem-solution-map.md` |
-| 4. Agree the structure | Writer, then author | All of the above | `structure.md` |
-| 5. Build the style files | Writer | Structure, sample of venue articles, author's edits | `style/style-guide.md`, `style/terminology.md`, `style/tightenings.md`, `style/language-violations.md` |
-| 6. Generate a full draft | Writer | Drafting brief, structure, style files, previous draft as a fact store | `drafts/<date>/paper.md`, `notes.md` |
+| 4. Agree the structure and skeleton | Writer, then author | All of the above | `structure.md`, then `skeleton.md` |
+| 5. Build the style files | Writer | Structure, sample of venue articles, author's edits | `style/style-guide.md`, `style/terminology.md`, `style/tightenings.md`, `style/language-violations.md`, `style/forbidden.md` |
+| 6. Generate a full draft | Writer | Drafting brief and the master documents; never an earlier draft | `drafts/<date>/paper.md`, `notes.md` |
 | 6a. Language review | Orchestrator, then language reviewer from another vendor | The new draft, the language-violations record | `style/language-reviews/<date>/`, the reviewed draft, new record entries |
-| 7. Review round | Author, co-authors, critics; orchestrator folds in | The draft | Updates to structure, style files and author-edits log |
+| 6b. Two writers (optional) | Two writers from different vendors, each critiqued by the other's vendor | The same brief and masters | Two drafts side by side; the author picks a base |
+| 7. Review round | Author, co-authors, critics; orchestrator folds in | The draft | Comment register, then updates to the masters and the author-edits log |
 | 8. Precision editing | Writer as editor, critic from another vendor | Settled draft | Revised sections, change logs, `[AUTHOR: ...]` questions |
 | 9. References and length | Orchestrator, author | Venue limits | Final reference list, supplement, length report |
 | 10. Submit | Author | Submission checklist | Submission |
@@ -61,8 +69,15 @@ Rules: quote the author word for word and keep their spelling. Append, never ove
 summaries in separate files that say they are summaries. Raw context is private working material.
 
 **Audit the comments before anything else.** Earlier rewrites lose comments: a point the author
-made once can vanish while an idea they questioned survives. Listing each comment as addressed or
-not stops that.
+made once can vanish while an idea they questioned survives. Start the **comment register**
+([template](templates/comment-register.md)), `raw-context/comment-register.md`: one row per
+comment, instruction or reply, from every draft, document and conversation, with its verbatim
+extract, its status (handled, open or superseded) and where it was treated. The register is a
+master: it grows every round and is never pruned.
+
+Keep the **evidence** the paper rests on in `evidence/`: measurement outputs, reports, logs and
+the exact source of every number, each named so a draft can cite it. A number in a draft that
+cannot be traced to a file here gets `[check: reason]`.
 
 If the paper will feed a longer work later (a thesis, a book), keep the raw context for both in
 one place, and send tangents that do not serve the paper's one message to a notes file for the
@@ -73,6 +88,17 @@ longer work instead of the paper.
 Before drafting a structure, send the author a numbered list of questions: what the claim is, what
 evidence counts, which framings are settled, what is out of scope, who the readers are. Batch them
 so the author can answer in one go. Save the answers verbatim in `raw-context/`.
+
+## Stage 2a. Write the goals
+
+Write `goals.md` ([template](templates/goals.md)): the author's own statement of what the paper
+must achieve, verbatim with date and source, then the goals it implies, numbered (G1, G2, ...),
+each phrased as an aim a reader could check, with the evidence that would show it is met. The
+author confirms them. Goals change only when the author changes them.
+
+Every writer and reviewer brief includes `goals.md` verbatim, every paragraph of the skeleton
+names the goal it serves, and reviews are judged against the goals as well as the rules. A goal
+is a target, not evidence: the draft must still show each claim from `evidence/`.
 
 ## Stage 3. Map problems to solutions
 
@@ -107,9 +133,18 @@ The author reviews the structure and approves it before any full draft is writte
 argument at this level is far cheaper than finding out in prose that a section argues the wrong
 thing.
 
+Then the writer turns the structure into a **paragraph skeleton**, `skeleton.md`
+([template](templates/skeleton.md)): every section broken into numbered paragraph units, each
+with its job, the goal it serves, the decisions it applies, the terms it uses for the first time,
+its key points as notes (not sentences) with the evidence for each, and its share of the space
+budget. A unit that serves no goal is cut; a goal with no unit is a gap to raise with the author.
+Material the paper is still waiting for (a result, a figure) gets a placeholder that says what it
+waits for: `[Waiting for: <what>, <from whom or which run>]`. Before each regeneration, check the
+skeleton against the goals, the decision log and every open comment-register row.
+
 ## Stage 5. Build the style files
 
-Before the first full draft, the writer builds four files, and the orchestrator keeps them
+Before the first full draft, the writer builds five files, and the orchestrator keeps them
 current after every round:
 
 1. **Venue style guide** ([template](templates/venue-style-guide.md)). Calibrate it on evidence:
@@ -136,23 +171,71 @@ current after every round:
    draft and use its generic entries for the first review; after each review, add every new kind
    of slip and swap invented examples for real ones.
 
-Keep a fifth file, the **author-edits log** ([template](templates/author-edits.md)): every
+5. **Forbidden wording** ([template](templates/forbidden.md)): one checklist of the words,
+   phrases, constructions and sentence patterns the paper must not use, each with a diagnostic
+   that finds it and a transformation that says what to write instead (never a synonym swap). It
+   consolidates the author's rules, the words to cut, the language-violations record and review
+   findings into one list a writer and a checker can run. Seed it with the author's standing
+   rules, such as no definition by negation and no reiteration
+   ([R9](rules/prose-rules.md), [R8](rules/prose-rules.md)).
+
+The terminology file is also the paper's **glossary master**: definitions taken from cited
+literature where one exists, and the section of first use recorded, so every draft can be checked
+for terms used before they are defined.
+
+Keep a sixth file, the **author-edits log** ([template](templates/author-edits.md)): every
 wording change the author makes by hand, in any tool, verbatim. The writer reuses the author's
 wording wherever it fits. If the author rewrites a passage to show what they mean ("this is what I
 mean by concise"), that passage becomes the **calibration example** in the style guide.
+
+## Master documents
+
+A full draft is written from these files and nothing else:
+
+| Master | What it holds |
+|---|---|
+| `goals.md` | The author's goals, verbatim, and the numbered aims they imply |
+| `structure.md` | The one claim, standing rules, the decision log and the section outline |
+| `skeleton.md` | The paragraph plan: units, goals, decisions, key points, evidence, first-use terms |
+| `style/terminology.md` | The glossary: one term per concept, with definitions from the literature |
+| `style/forbidden.md` | Forbidden wording, with diagnostics and transformations |
+| `raw-context/comment-register.md` | Every comment, with its status and treatment |
+| `stable-text.md` | Passages the author confirmed as final, copied byte for byte ([template](templates/stable-text.md)) |
+| `evidence/` | The source of every number, result and quotation |
+| `style/venue-requirements.md` | The venue's binding rules |
+
+The style guide, words-to-cut list, language-violations record and author-edits log are read with
+them. Four rules follow:
+
+1. **Never give the writer an earlier draft.** Facts, numbers and quotations come from
+   `evidence/` and the masters. If a fact exists only in an old draft, move it into `evidence/` or
+   the structure first, and log where it came from.
+2. **Stable text is the one exception.** A passage the author has confirmed as final, and that no
+   open comment or decision touches, goes in `stable-text.md` with its location and a digest, and
+   the writer copies it byte for byte. Anything a later comment touches leaves the manifest and is
+   rewritten. An empty manifest is a normal result.
+3. **Audit the masters before each regeneration.** Every comment-register row is handled, open or
+   superseded; every handled row names where it was treated; every decision appears in the
+   skeleton; every term in the skeleton is in the glossary.
+4. **Check the draft against the masters afterwards.** Every decision and every handled register
+   row is reflected in the new text (record reflected, partly or missing in the register's
+   coverage table); anything missing goes back into the masters, not into a patch.
 
 ## Stage 6. Generate a full draft
 
 The orchestrator writes a drafting brief ([template](templates/drafting-brief.md);
 [prompt](prompts/full-rewrite.md)) and the writer generates the **whole paper from scratch**:
 
-- Inputs, in a fixed reading order: the structure (source of truth), the style guide, the
-  terminology, the language-violations record, the slip lists from the last language reviews,
-  the words-to-cut list, the author-edits log, the venue requirements, and the previous draft
-  **as a store of facts, numbers, quotations and references only**. Where the new draft keeps a
-  sentence a review flagged, the writer fixes it; it never reintroduces a flagged pattern.
-- Never edit the previous draft into the new one. Repeated in-place rewriting degrades
-  concreteness and clarity; regenerating from an agreed structure keeps the text anchored.
+- Inputs, in a fixed reading order: the goals, the structure (source of truth), the skeleton,
+  the comment register, the style guide, the terminology, the forbidden-wording checklist, the
+  language-violations record, the slip lists from the last language reviews, the words-to-cut
+  list, the author-edits log, the stable-text manifest, the venue requirements and `evidence/`.
+  **No earlier draft.** The writer never reintroduces a pattern a review flagged.
+- Never edit or transform the previous draft into the new one. Repeated in-place rewriting
+  degrades concreteness and clarity; regenerating from agreed masters keeps the text anchored.
+- Placeholders say what they wait for (`[Waiting for: ...]`), never a bare `TBD` or `XX`.
+- Figures and tables are part of every export: a draft exported to a word processor or shared
+  document carries its figures as images, not as captions alone.
 - Every source named gets a fully formatted reference. **No `[cite: ...]` placeholders**: authors
   read them as unfinished work. Only a fact that could not be verified carries
   `[check: reason]`. Verify new references with a lookup tool before use.
@@ -213,6 +296,17 @@ folder, not in a public repository.
 
 Then publish.
 
+## Stage 6b. Two writers (optional)
+
+When the stakes justify the cost (a first full draft, or a draft after a large change), run two
+writers from different vendors on the **same brief and the same masters**, independently. Each
+draft gets its language review and a cold critique from the **other** vendor's model, so each
+critic reviews the writer it does not share a family with. Deliver the two drafts side by side,
+with the critiques and a short comparison judged against `goals.md`: which goals each meets, and
+where each is stronger. The author picks one as the base for the next round; good passages from
+the other enter the masters (as skeleton notes, decisions or forbidden-wording entries), never
+as pasted text.
+
 ## Publishing to shared documents
 
 Drafts often go to more than one place: a commenting tool the author works in, a co-author's
@@ -232,10 +326,16 @@ shared document, a public paper page. For every shared document:
   apply to later drafts.
 - **Mind who can read it.** A document shared by link is public in practice: keep private raw
   context, contact lists and internal notes out of it.
+- **Double-anonymous venues.** Every artefact a reviewer can reach (code, specification,
+  supplement) goes through an anonymised mirror: strip names, affiliations, commit metadata and
+  links that identify the authors, then search the built mirror for each author name, handle,
+  organisation and repository before sharing it. Do not post a public preprint unless the venue
+  allows one.
 
 ## Stage 7. Review round
 
-Reviewers read the published draft. Each kind of input has one destination:
+Reviewers read the published draft. Every input first gets a row in the comment register,
+verbatim; then each kind has one destination:
 
 | Input | Goes to |
 |---|---|
@@ -243,8 +343,10 @@ Reviewers read the published draft. Each kind of input has one destination:
 | The author's own rewording of a passage | The author-edits log, verbatim; the writer reuses it next time |
 | A wordy pattern the author cut, or one that recurs twice | A new words-to-cut entry |
 | A term the author renames or questions | The terminology document |
+| A word, phrase or pattern the author rejects | The forbidden-wording checklist, with a transformation |
+| A passage the author confirms as final | The stable-text manifest, if no open comment touches it |
 | Co-author or supervisor feedback | Logged verbatim in raw context, then added at the top of the decision log as entries that win over the outline |
-| Cold critique or language review from another model | Triaged as in [`rules/review-rounds.md`](rules/review-rounds.md); accepted points go to the structure or style files |
+| Cold critique or language review from another model | Triaged as in [`rules/review-rounds.md`](rules/review-rounds.md); accepted points go to the masters or style files |
 
 Comments on the draft never become patches to the draft. Comments that arrive while a rewrite
 is running go into the structure straight away (Stage 6). When the round is folded in, go back
