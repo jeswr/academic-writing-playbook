@@ -130,7 +130,11 @@ The writer drafts `structure.md` from [`templates/structure.md`](templates/struc
   moves, and no stock opener or closer repeats across subsections ([R12](rules/prose-rules.md)).
   Before each draft is released, read every such subsection move by move.
 
-The author reviews the structure and approves it before any full draft is written. Agreeing the
+Before the author reads it, a critic from another vendor reviews the structure against
+`goals.md` and the venue's review criteria ([prompt](prompts/cold-critic.md)), and reports which
+goal lacks evidence, which section argues something the goals do not need, and what a reviewer
+would ask first. Accepted points change the structure; the author sees the rest with it. The
+author reviews the structure and approves it before any full draft is written. Agreeing the
 argument at this level is far cheaper than finding out in prose that a section argues the wrong
 thing.
 
@@ -155,7 +159,9 @@ current after every round:
    tables, acronyms. Record what they do for openings, thesis placement, signposting and term
    definition. Then write rules, each with a statement, a reason, a check and a before-and-after
    from the current draft. Where the author's standing rules and the venue sample disagree, a
-   table states which wins and how. The guide builds on the general rules in
+   table states which wins and how. Measure three or more of the author's own published papers
+   the same way, and record where the author's habits differ from the venue's; the same table
+   says which wins. The guide builds on the general rules in
    [`rules/prose-rules.md`](rules/prose-rules.md).
 2. **Terminology** ([template](templates/terminology.md)): one row per concept with its one
    term, its one definition, where it is defined, its citation, and the wordings **not** to use.
@@ -285,7 +291,9 @@ errors of grammar and logic that the writer misses in its own text.
    writing frameworks.
 3. **Triage and apply** ([prompt](prompts/apply-critique.md)). Language fixes are wording, so
    they are applied to the new draft before it is published; this is the one place a generated
-   draft is edited in place. A fix keeps every claim, number, citation and decided term. Where a
+   draft is edited in place. A fix keeps every claim, number, citation and decided term, and the
+   strength of every claim. Run [`tools/check_conservation.py`](tools/check_conservation.py) on
+   the draft before and after the fixes, with the glossary's terms, and account for each delta. Where a
    fix would change a claim, it goes to the structure instead.
 4. **Grow the record.** Add each new type, correct entries the reviewers showed to be wrong, and
    save the full slip lists in `style/language-reviews/<date>/` for the next writer to read.
@@ -343,7 +351,9 @@ picking one. This is the last generation step before precision editing
    drafts, one term per concept against the glossary, each definition moved to its first use,
    cross-references, numbering, figure and table references, and facts stated twice
    ([R8](rules/prose-rules.md)). Every change goes in `seam-log.md` with a rule code; no new
-   claim, number or citation.
+   claim, number or citation. Run [`tools/check_conservation.py`](tools/check_conservation.py)
+   on the assembled file before and after the seam pass, and on each combined unit against its
+   two candidates.
 6. **Check** as for any draft: the masters coverage check, the language review (Stage 6a), a cold
    critique from the vendor that did not run the seam pass, and the length script.
 7. **Feed back.** Paragraphs the author confirms become stable-text candidates, and the reasons
@@ -413,7 +423,8 @@ Once the content is settled, switch from regeneration to editing. Follow
 2. A **structural cut**: each claim stays only in its home.
 3. **Line edits by rule**, one section at a time, run as the
    [sharpening pass](rules/sharpening-pass.md). Every change carries a rule code; nothing is
-   added.
+   added. [`tools/check_conservation.py`](tools/check_conservation.py) on each section before and
+   after shows any number, citation, hedge or term the edit lost.
 4. **Cold critique** by a model from another vendor ([prompt](prompts/cold-critic.md)), which
    reports and never rewrites. A passage-level reviewer such as OpenAIReview, run on the same
    vendor, can add findings ([outside tools](rules/outside-tools.md)); merge them before
@@ -440,7 +451,9 @@ Only now:
   evidence ("in the measured configuration", "suggests"), and keep it. A cut that removes a number or a citation is proposed to the author,
   never made silently.
 - Estimate page counts in the venue's own template, not from word counts alone: tables and
-  figures change the answer.
+  figures change the answer. For a LaTeX template, compile with `latexmk`, read the page count
+  from the output, run `chktex`, and search the log for undefined references and citations
+  (`??` in the PDF).
 - Write any required statements (for example "why this matters to readers"), each as a separate
   file.
 - Check generality: if the evidence is one use case, show in a sentence or two how it is an

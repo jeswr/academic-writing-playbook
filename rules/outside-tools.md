@@ -55,5 +55,25 @@ criterion.
 | Reviewer systems tuned to other fields | `paper-review-system` | Reviewer profiles for vision, machine learning, language and medical-imaging venues, with numeric scores. |
 | General prose linters | Vale, proselint | agent-style and [`tools/searches.sh`](../tools/searches.sh) cover the same checks. |
 
+## Ideas taken from the tools not used
+
+The pipelines and rewriters are not used, but several of their checks fit the method and are now
+part of it:
+
+| Idea | Source | Where it went |
+|---|---|---|
+| Every number, citation and protected term in an edited passage must survive the edit, checked by a script | academic-research-skills token-conservation audit; humanizer_academic fidelity check | [`tools/check_conservation.py`](../tools/check_conservation.py), run in Stages 6a, 6c and 8 |
+| An edit never moves a claim's strength, in either direction | academic-research-skills claim-strength ladder | [Sharpening pass](sharpening-pass.md), "Never changed by tightening" |
+| Hedges that bound a claim are protected from length cuts and the abstract | academic-research-skills protected hedging phrases | Stage 9 |
+| Calibrate on the author's own published papers as well as the venue's | academic-research-skills style calibration | Stage 5, venue style guide |
+| A critic reviews the outline before any prose is written | `academic-paper-skills` (lishix520) outline review | Stage 4, cold critique of the structure (without its score) |
+| The introduction makes three moves: territory, gap, contribution | Swales, as used by `scientific-writing-skill` and academic-research-skills | [`templates/structure.md`](../templates/structure.md) |
+| One register row per request when a comment asks for several things | academic-research-skills commitment ledger | [`templates/comment-register.md`](../templates/comment-register.md) |
+| Test whether adjacent sentences imply a relation the evidence lacks; test whether a paragraph could appear unchanged in another paper | academic-research-skills writing quality check | [`templates/language-violations.md`](../templates/language-violations.md), M24 and P5 |
+| Compile in the venue template, run `chktex`, and check for undefined references | `academic-writing-skills` (bahayonghang) | Stage 9 |
+
+The rebuild mode of humanizer_academic, which reduces a section to its claims and writes it again
+from them, is the masters method applied to one section; it confirms the method and adds nothing.
+
 [PaperMentor](https://arxiv.org/abs/2606.08857), a tutor that leaves comments inside Overleaf,
 is worth a trial when a paper is written in Overleaf and its skill library covers the venue.

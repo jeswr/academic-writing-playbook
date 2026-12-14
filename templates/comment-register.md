@@ -11,6 +11,9 @@
 | C002 | <date> | <co-author> | <...> | "<...>" | open | <what it waits for, or the question to the author> |
 | C003 | <date> | <reviewer> | <...> | "<...>" | superseded | <the later comment or decision that replaces it> |
 
+<!-- A comment that asks for several things gets one row per request (C004a, C004b), each with
+     its own status, so the coverage check can find a request that was half met. -->
+
 <!-- Status is one of: handled (a master records the treatment), open (needs a ruling or work),
      superseded. A decision with work still pending counts as handled; its decision says what is
      pending. -->

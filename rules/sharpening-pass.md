@@ -43,6 +43,9 @@ The protected items. The ledger lists each one in the section.
 Never changed by tightening, even where a shorter form exists:
 
 - a modal, quantifier or hedge into a flat statement ("can limit" does not become "limits");
+- a claim's strength, in either direction: "is consistent with", "is associated with",
+  "predicts", "contributes to", "causes" and "demonstrates" are different claims, and an edit
+  never moves a claim from one to another;
 - the tense or verb that separates what exists, what is proposed and what is speculative;
 - "tested" into "proved", or "one study" into "studies";
 - the direction or the two ends of a comparison;

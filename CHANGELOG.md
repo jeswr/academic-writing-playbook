@@ -17,6 +17,17 @@ renumber rules or words-to-cut IDs; mark withdrawn ones instead.
   masters. Added after the author asked which existing academic-writing skills to bring in.
 - **Protected hedges** (Stage 9): before cutting to length, mark each hedge whose removal would
   strengthen a claim beyond its evidence, and keep it in the body and the abstract.
+- **Ideas taken from the writing pipelines and rewriters** (listed in `rules/outside-tools.md`):
+  `tools/check_conservation.py`, a script that reports every number, citation, code span, hedge
+  and glossary term an edit lost or added, unit by unit, run after the Stage 6a fixes, the
+  Stage 6c seam pass and the Stage 8 sharpening pass; no edit moves a claim's strength
+  (sharpening pass); a cold critique of the structure before the author approves it (Stage 4);
+  the author's own published papers as a second calibration sample (Stage 5); the three moves of
+  an introduction (structure template); one register row per request (comment register); two new
+  language-violation types, M24 (adjacent sentences that imply an unsupported relation) and P5 (a
+  paragraph that could appear unchanged in another paper); a compile, `chktex` and undefined
+  reference check in the venue template (Stage 9). Added after the author asked what the tools
+  that write or rewrite papers do well.
 
 ## 1.3.0 (14 December 2026)
 
