@@ -21,6 +21,14 @@ ruling yet). **OPEN** (left to the author; two candidates are live).
 Citations: write "verified" once the reference's metadata has been checked against a lookup
 service (DOI, OpenAlex, arXiv, the RFC index), and `[verify]` until then.
 
+The file is the paper's **glossary master**. Build it from the literature: each definition comes
+from a cited source wherever one exists (a standard, a textbook, the paper that coined the term),
+and the "Defined in" column records the section and paragraph of first use, so every draft can be
+checked against it: no term appears before its definition, and every term the draft uses is here.
+Terms with only a local definition (an operational metric, a procedure of this paper) are listed
+under "Citation gaps" at the end. Before each regeneration, reconcile every comment-register row
+that touches a term, and archive the previous edition rather than editing it away.
+
 ---
 
 ## 1. <Group, e.g. "The actors">

@@ -3,6 +3,37 @@
 Record each change to the playbook: what changed, why, and which paper it came from. Never
 renumber rules or words-to-cut IDs; mark withdrawn ones instead.
 
+## 1.2.0 (14 December 2026)
+
+Generalised from later use of the method:
+
+- **Rewrite from master documents, never from the last draft.** A new "Master documents" section
+  in `WORKFLOW.md` lists the files a draft is written from; the writer gets no earlier draft, not
+  even as a store of facts. Facts come from a new `evidence/` folder. The drafting brief, the
+  full-rewrite prompt, the skill and the snippet now say the same. Added because drafts written
+  with the previous draft in view kept its phrasing, its errors and its dropped comments.
+- **Goals** (`templates/goals.md`, new Stage 2a): the author's statement verbatim, then numbered
+  aims with the evidence for each. Every brief carries it; every skeleton paragraph names a goal.
+- **Paragraph skeleton** (`templates/skeleton.md`, in Stage 4): numbered paragraph units under the
+  structure, each with its job, goal, decisions, key points, evidence, first-use terms and space.
+- **Comment register** (`templates/comment-register.md`): one row per comment with status and
+  treatment, plus a coverage table checked after each draft.
+- **Forbidden wording** (`templates/forbidden.md`): words, phrases, constructions and patterns,
+  each with a diagnostic and a transformation.
+- **Stable text** (`templates/stable-text.md`): passages the author confirmed as final, copied
+  byte for byte with a digest; the one exception to rewriting from the masters.
+- **Glossary master**: `templates/terminology.md` now takes definitions from cited literature and
+  records first use; R6 gains a check against it.
+- **Two writers** (optional Stage 6b): two vendors write from the same masters, each critiqued by
+  the other's vendor; the author picks the base, judged against the goals.
+- **New prose rules R29 to R34**: write from the ground up for the venue's reader; set the scene
+  before narrowing, with background kept apart from related work; describe an approach by what it
+  covers; keep the body light; a placeholder says what it waits for; credit the software used.
+- **Workflow additions**: masters audit before and coverage check after each regeneration;
+  exports carry figures as images; anonymised mirrors with a name search for double-anonymous
+  venues.
+- Model roles updated to the current critic (GPT-6.3 Astra).
+
 ## 1.1.0 (6 December 2026)
 
 Techniques added since 1.0.0 during work on the same vision paper, generalised:

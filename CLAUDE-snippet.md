@@ -9,8 +9,12 @@ This paper follows the academic writing playbook (`writing-playbook/`, a submodu
 https://github.com/jeswr/academic-writing-playbook). Read `writing-playbook/WORKFLOW.md` before
 any work on the paper.
 
-- Source of truth: `paper/structure.md`. Its decision log wins over its outline. Content changes go
-  here, as suggestions for the author; the paper is then regenerated from scratch, never patched.
+- Masters: `paper/goals.md` (verbatim in every brief), `paper/structure.md` (its decision log wins
+  over its outline), `paper/skeleton.md` (paragraph plan), `paper/raw-context/comment-register.md`,
+  `paper/style/terminology.md` (glossary), `paper/style/forbidden.md`, `paper/stable-text.md` and
+  `paper/evidence/`. Content changes go into the masters, as suggestions for the author; the paper
+  is then regenerated from the masters, never from an earlier draft and never patched. Only
+  stable text is copied verbatim.
 - Style files: `paper/style/style-guide.md`, `paper/style/terminology.md` (one concept, one term),
   `paper/style/tightenings.md` (words to cut). The author's own wording:
   `paper/raw-context/author-edits.md`; reuse it where it fits.

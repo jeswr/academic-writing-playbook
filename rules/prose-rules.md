@@ -86,6 +86,11 @@ parties" if people and services are included, not "between organizations").
 definition or gloss. At first mention, a standard gets a gloss of at most eight words saying what
 it is; afterwards, its bare name.
 
+- Check: walk the draft against the glossary master (`style/terminology.md`). For every term,
+  find its first occurrence; it must be the place the glossary records as "Defined in", and the
+  definition must come before any use, including in the abstract, captions and tables. A term the
+  draft uses that the glossary lacks is added to the glossary first, then defined.
+
 **Keep orthogonal concepts apart.** If two or three concepts are routinely conflated in the field,
 say once that they are separate and never let one stand for another. (Vision paper: identifiers,
 attributes and authentication; ontologies versus the languages they are written in.)
@@ -268,6 +273,48 @@ reference list. Check the venue's guidance first, and save what it says.
 paper's properties or principles at work, tag each one in italics in parentheses right after the
 clause that shows it ("the server signs the receipt (*integrity*)"). Tag each once per step, at
 its clearest clause. Do not end a step with a list of the properties it showed.
+
+## Writing for the venue's reader
+
+**R29. Write from the ground up for the venue's reader.** Assume a reader from the venue who knows
+the field's basics but not your sub-area. Explain the sub-area's basics they need, in a sentence
+each, before relying on them, and describe a system as a whole (what it takes in, what it gives
+out, who uses it) before any of its parts.
+
+- Check: give each section to someone from the venue outside the topic; every sentence that
+  needs a term or a part the reader has not yet met fails.
+
+**R30. Set the scene before narrowing.** The introduction moves from the motivating problem, to
+what existing work does and where it stops, to what this paper contributes. Background (what a
+reader must know to follow the paper) stays apart from related work (what others have done about
+the same problem); one section never does both jobs.
+
+- Check: label each introduction paragraph motivation, existing work or contribution; the labels
+  must come in that order. Label each background paragraph "needed to follow" or "compares with
+  us"; the second kind moves to related work.
+
+**R31. Describe an approach by what it covers.** Say what a method, system or prior work does,
+handles or guarantees, with its scope, rather than what it lacks or which other approach it is
+not ([R9](#concision) for single sentences; this rule for whole descriptions). A limitation is
+stated as the boundary of what it covers.
+
+- Example: "Unlike X, our method does not need a trusted server." → "Our method runs with no
+  trusted server; X needs one."
+
+**R32. Keep the body light.** The body carries the claim, the idea of the method and the evidence.
+Proofs, full algorithms, parameter tables, extra cases and implementation detail go in the
+appendix or supplement, with a pointer, when the venue allows one.
+
+- Check: for each paragraph, ask whether a reader who skips it can still follow the argument and
+  trust the result. If yes, it moves to the appendix.
+
+**R33. A placeholder says what it waits for.** A gap in a draft names what fills it and where it
+comes from: `[Waiting for: timings from the second run]`, never `TBD`, `XX` or an empty table cell.
+A placeholder never carries a guessed number.
+
+**R34. Credit the software the work uses.** Name, with a link or citation as the venue prefers,
+the libraries, provers, datasets and tools the system or the experiments depend on, at the point
+the paper relies on each ([R27](#front-matter-captions-tables-headings) for how).
 
 ## References
 

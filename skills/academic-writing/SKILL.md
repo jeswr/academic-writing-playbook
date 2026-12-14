@@ -1,6 +1,6 @@
 ---
 name: academic-writing
-description: Use when drafting, restructuring, rewriting, editing, tightening or critiquing a research paper or a section of one; routes the work through the academic writing playbook (structure first, regenerate from structure, style files, cross-vendor critique).
+description: Use when drafting, restructuring, rewriting, editing, tightening or critiquing a research paper or a section of one; routes the work through the academic writing playbook (goals and structure first, regenerate from master documents, style files, cross-vendor critique).
 ---
 
 # Academic writing playbook
@@ -24,17 +24,26 @@ and do not raise length or reference-cap decisions before Stage 9.
 
 ## Files to read before writing anything
 
-In the paper's folder, if they exist: `structure.md` (the source of truth; its decision log wins
-over its outline), `style/style-guide.md`, `style/terminology.md`, `style/tightenings.md` (words
-to cut), `style/language-violations.md` (types of English slip to avoid), `raw-context/author-edits.md`
-(the author's own wording; reuse it). If they do not exist
+In the paper's folder, if they exist: `goals.md` (what the paper must achieve), `structure.md`
+(the source of truth; its decision log wins over its outline), `skeleton.md` (the paragraph
+plan), `raw-context/comment-register.md` (every comment and its treatment), `style/style-guide.md`,
+`style/terminology.md` (the glossary master), `style/forbidden.md` (forbidden wording with
+rewrites), `style/tightenings.md` (words to cut), `style/language-violations.md` (types of English
+slip to avoid), `stable-text.md` (passages copied byte for byte), `evidence/`, and
+`raw-context/author-edits.md` (the author's own wording; reuse it). If they do not exist
 and the task is more than a one-off edit, offer to create them from the playbook's `templates/`.
 
 ## Rules that always apply
 
-- Never patch a draft for a content change: record the change in the structure, then regenerate
-  the whole paper from scratch with the strongest writer model at its highest effort, using the
-  previous draft only as a store of facts.
+- Rewrite from the masters, never from the last draft. Record every comment in the comment
+  register, change the masters (goals, structure, skeleton, glossary, forbidden wording, stable
+  text), then regenerate the whole paper from scratch with the strongest writer model at its
+  highest effort. Never give the writer an earlier draft; facts come from `evidence/` and the
+  masters, and only stable text is copied verbatim. Afterwards check every decision and comment
+  row against the new text.
+- Every brief carries `goals.md` verbatim; reviews are judged against the goals.
+- For a high-stakes draft, optionally run two writers from different vendors on the same brief,
+  each critiqued by the other vendor's model, and let the author pick the base.
 - Add no claim, number or citation the author has not given. Never weaken a limitation.
 - No `[cite: ...]` placeholders in a draft the author reads; unverified facts get
   `[check: reason]`. Verify new references with a lookup tool.
