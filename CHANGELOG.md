@@ -3,6 +3,18 @@
 Record each change to the playbook: what changed, why, and which paper it came from. Never
 renumber rules or words-to-cut IDs; mark withdrawn ones instead.
 
+## 1.5.0 (14 December 2026)
+
+- **Section freeze** (Master documents rule 2, `templates/stable-text.md`): a section the author
+  says is good is frozen in `stable/<id>-v1.md` and copied byte for byte into every later draft
+  and pass. It changes only for an error, a new result or decision, a term change or a forced cut,
+  each as a new full version with a change note, shown to the author as a commented suggestion.
+  Replaces the earlier rule that any later comment sent a passage back for rewriting. Added after
+  the author asked that approved sections stop being regenerated each round.
+- **Comment provenance**: the comment register records the draft each comment was made on and the
+  model that wrote it, so a comment on one writer's style goes to that writer's brief only
+  (WORKFLOW, "Audit the comments"; `templates/comment-register.md`).
+
 ## 1.4.0 (14 December 2026)
 
 - **Outside tools** (new `rules/outside-tools.md`): a survey of published academic-writing skills,

@@ -73,7 +73,10 @@ summaries in separate files that say they are summaries. Raw context is private 
 made once can vanish while an idea they questioned survives. Start the **comment register**
 ([template](templates/comment-register.md)), `raw-context/comment-register.md`: one row per
 comment, instruction or reply, from every draft, document and conversation, with its verbatim
-extract, its status (handled, open or superseded) and where it was treated. The register is a
+extract, the draft it was made on and the model that wrote that draft, its status (handled, open
+or superseded) and where it was treated. Provenance matters because a comment on one writer's
+text may be about that writer's habits rather than the content: triage each as a rule for every
+writer or a style rule for that writer's brief only. The register is a
 master: it grows every round and is never pruned.
 
 Keep the **evidence** the paper rests on in `evidence/`: measurement outputs, reports, logs and
@@ -208,7 +211,7 @@ A full draft is written from these files and nothing else:
 | `style/terminology.md` | The glossary: one term per concept, with definitions from the literature |
 | `style/forbidden.md` | Forbidden wording, with diagnostics and transformations |
 | `raw-context/comment-register.md` | Every comment, with its status and treatment |
-| `stable-text.md` | Passages the author confirmed as final, copied byte for byte ([template](templates/stable-text.md)) |
+| `stable-text.md` | Register of frozen sections (text in `stable/`), copied byte for byte ([template](templates/stable-text.md)) |
 | `evidence/` | The source of every number, result and quotation |
 | `style/venue-requirements.md` | The venue's binding rules |
 
@@ -218,10 +221,16 @@ them. Four rules follow:
 1. **Never give the writer an earlier draft.** Facts, numbers and quotations come from
    `evidence/` and the masters. If a fact exists only in an old draft, move it into `evidence/` or
    the structure first, and log where it came from.
-2. **Stable text is the one exception.** A passage the author has confirmed as final, and that no
-   open comment or decision touches, goes in `stable-text.md` with its location and a digest, and
-   the writer copies it byte for byte. Anything a later comment touches leaves the manifest and is
-   rewritten. An empty manifest is a normal result.
+2. **Frozen sections are the one exception.** When the author says a section, paragraph, table or
+   caption is good, it is frozen: its exact text goes in `stable/<id>-v1.md`, with a row in
+   `stable-text.md` giving the source, the approving message and a digest. Every later draft,
+   writer, merge and editing pass copies it byte for byte. A frozen section changes only for a
+   strong reason: a factual or technical error, a new result or decision it must state, a term
+   change that would otherwise leave the paper inconsistent, or a cut the page limit forces after
+   cuts elsewhere. Style preference is never a reason. Each change is a new full version
+   (`v2`, `v3`, ...) with the smallest edit and a change note naming the reason, and it reaches the
+   author as a suggestion with a comment that gives the reason. Until the author accepts it, the
+   previous version is the one copied. An empty register is a normal result.
 3. **Audit the masters before each regeneration.** Every comment-register row is handled, open or
    superseded; every handled row names where it was treated; every decision appears in the
    skeleton; every term in the skeleton is in the glossary.
@@ -356,7 +365,7 @@ picking one. This is the last generation step before precision editing
    two candidates.
 6. **Check** as for any draft: the masters coverage check, the language review (Stage 6a), a cold
    critique from the vendor that did not run the seam pass, and the length script.
-7. **Feed back.** Paragraphs the author confirms become stable-text candidates, and the reasons
+7. **Feed back.** Sections the author confirms are frozen (rule 2 above), and the reasons
    one draft won become forbidden-wording entries or style-guide rules. If content changes after
    the merge, return to the masters and regenerate: the merge never becomes a draft that later
    drafts are edited from.
@@ -398,7 +407,7 @@ verbatim; then each kind has one destination:
 | A wordy pattern the author cut, or one that recurs twice | A new words-to-cut entry |
 | A term the author renames or questions | The terminology document |
 | A word, phrase or pattern the author rejects | The forbidden-wording checklist, with a transformation |
-| A passage the author confirms as final | The stable-text manifest, if no open comment touches it |
+| A section the author says is good | Frozen: `stable/<id>-v1.md` and a row in the stable-text register; later changes only as versioned, commented suggestions |
 | Co-author or supervisor feedback | Logged verbatim in raw context, then added at the top of the decision log as entries that win over the outline |
 | Cold critique or language review from another model | Triaged as in [`rules/review-rounds.md`](rules/review-rounds.md); accepted points go to the masters or style files |
 | A report from an outside tool, including a simulated reviewer panel | Its findings, deduplicated with the other critics', triaged the same way; its scores and verdict are discarded ([`rules/outside-tools.md`](rules/outside-tools.md)) |

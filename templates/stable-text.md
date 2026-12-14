@@ -1,16 +1,26 @@
-# Stable text for "<working title>"
+# Frozen sections for "<working title>"
 
-<!-- The one exception to rewriting from the masters: passages the author has confirmed as final
-     and that no comment or decision touches. The writer copies them byte for byte, never
-     reworded. Anything a later comment or decision touches leaves this file and is rewritten
-     from the masters. Screening may find nothing stable; an empty manifest is a normal result. -->
+<!-- The one exception to rewriting from the masters. When the author says a section, paragraph,
+     table or caption is good, it is frozen here and every later draft, writer, merge and editing
+     pass copies it byte for byte from stable/. An empty register is a normal result. -->
 
-| ID | Where it goes (skeleton unit) | Source (draft and location) | Why it is stable | Screened against (comments, decisions) | Digest |
-|---|---|---|---|---|---|
-| T1 | <unit> | <draft date, section> | <the author's endorsement, with date> | <register rows and decisions checked> | <sha256 of the exact text> |
+## Changing a frozen section
 
-## T1
+Only for a strong reason, of one of these kinds: a factual or technical error; a new result or
+decision (with its number) the section must state; a term change that would otherwise leave the
+paper inconsistent; a cut the page limit forces after cuts elsewhere. Style preference is never a
+reason. Write a full new version (`stable/<id>-v<n+1>.md`) with the smallest edit, add a change
+note below, and show the edit to the author as a suggestion with a comment giving the reason. The
+previous version stays the one copied until the author accepts.
 
-```text
-<the exact passage, copied byte for byte>
-```
+## Register
+
+| ID | Skeleton unit | Version | Frozen on | Approved by (message or comment) | Source (draft, location) | Digest of the body |
+|---|---|---|---|---|---|---|
+| S1 | <unit> | v1 | <date> | <link or id> | <doc and tab, or draft and lines> | <sha256> |
+
+## Change notes
+
+| ID | From → to | What changed | Why (reason kind, decision or comment) | Accepted by the author |
+|---|---|---|---|---|
+| S1 | v1 → v2 | <the edit> | <reason> | <date, or pending> |
