@@ -178,7 +178,8 @@ current after every round:
    consolidates the author's rules, the words to cut, the language-violations record and review
    findings into one list a writer and a checker can run. Seed it with the author's standing
    rules, such as no definition by negation and no reiteration
-   ([R9](rules/prose-rules.md), [R8](rules/prose-rules.md)).
+   ([R9](rules/prose-rules.md), [R8](rules/prose-rules.md)). The rules of
+   [agent-style](rules/outside-tools.md#tools-in-use) are a further source of entries.
 
 The terminology file is also the paper's **glossary master**: definitions taken from cited
 literature where one exists, and the section of first use recorded, so every draft can be checked
@@ -239,7 +240,8 @@ The orchestrator writes a drafting brief ([template](templates/drafting-brief.md
   document carries its figures as images, not as captions alone.
 - Every source named gets a fully formatted reference. **No `[cite: ...]` placeholders**: authors
   read them as unfinished work. Only a fact that could not be verified carries
-  `[check: reason]`. Verify new references with a lookup tool before use.
+  `[check: reason]`. Verify new references with a lookup tool before use
+  ([outside tools](rules/outside-tools.md)).
 - Outputs: `paper.md`; `notes.md` with the length-script output, every open point where the
   writer took the recommendation, every `[check]`, and which author wordings were reused
   ([template](templates/draft-notes.md)).
@@ -272,7 +274,8 @@ errors of grammar and logic that the writer misses in its own text.
 
 1. **Language pass by the orchestrator.** Work through the language-violations record family by
    family, running each spot test against the draft ([prompt](prompts/language-review.md),
-   part A), then run every diagnostic in the forbidden-wording checklist. Record every hit.
+   part A), then run every diagnostic in the forbidden-wording checklist and the mechanical
+   audit of [agent-style](rules/outside-tools.md#tools-in-use). Record every hit.
 2. **Language review by a model from another vendor**, in a fresh context
    ([prompt](prompts/language-review.md), part B), with the draft and the record attached. Run it
    as a **bare API call** where you can ([`tools/llm_call.py`](tools/llm_call.py)): a coding-agent
@@ -328,7 +331,9 @@ picking one. This is the last generation step before precision editing
    `evidence/` and the decisions; serves the unit's goal; covers its key points; breaks fewer
    rules; shorter for the same content; joins its neighbours. Where the two judges agree, the
    verdict stands; where they disagree, the orchestrator decides with a reason, and the author
-   sees those rows first.
+   sees those rows first. For "breaks fewer rules", give the judges the per-rule counts of a
+   mechanical audit of both drafts (`agent-style review --compare`,
+   [outside tools](rules/outside-tools.md)).
 3. **Record** every verdict in `drafts/<date>-merge/merge-table.md` (unit, choice, both
    judges' reasons, the decision). The author can override any row.
 4. **Assemble mechanically.** Copy each chosen paragraph byte for byte into one file with a
@@ -386,6 +391,10 @@ verbatim; then each kind has one destination:
 | A passage the author confirms as final | The stable-text manifest, if no open comment touches it |
 | Co-author or supervisor feedback | Logged verbatim in raw context, then added at the top of the decision log as entries that win over the outline |
 | Cold critique or language review from another model | Triaged as in [`rules/review-rounds.md`](rules/review-rounds.md); accepted points go to the masters or style files |
+| A report from an outside tool, including a simulated reviewer panel | Its findings, deduplicated with the other critics', triaged the same way; its scores and verdict are discarded ([`rules/outside-tools.md`](rules/outside-tools.md)) |
+
+Before co-authors read a draft, a simulated reviewer panel bound to the venue's review criteria
+can add one round of findings ([outside tools](rules/outside-tools.md)); its scores are ignored.
 
 Comments on the draft never become patches to the draft. Comments that arrive while a rewrite
 is running go into the structure straight away (Stage 6). When the round is folded in, go back
@@ -398,13 +407,17 @@ Once the content is settled, switch from regeneration to editing. Follow
 [`rules/editing-module.md`](rules/editing-module.md):
 
 1. A **claim ledger** for the whole paper: each paragraph's claim, its evidence, and every other
-   place it appears. The author confirms one home per claim.
+   place it appears, with a verdict per claim (supported, partly, unsupported, or overstated with
+   the weaker wording, as in the `paper-critique` format of
+   [outside tools](rules/outside-tools.md)). The author confirms one home per claim.
 2. A **structural cut**: each claim stays only in its home.
 3. **Line edits by rule**, one section at a time, run as the
    [sharpening pass](rules/sharpening-pass.md). Every change carries a rule code; nothing is
    added.
 4. **Cold critique** by a model from another vendor ([prompt](prompts/cold-critic.md)), which
-   reports and never rewrites.
+   reports and never rewrites. A passage-level reviewer such as OpenAIReview, run on the same
+   vendor, can add findings ([outside tools](rules/outside-tools.md)); merge them before
+   triage.
 5. **Triage** of each finding: fix now, ask the author, or reject with a reason
    ([prompt](prompts/apply-critique.md)).
 6. Repeat 3 to 5 until the critic's lists of overclaims and deletable sentences are empty or
@@ -422,7 +435,9 @@ Only now:
   cut with what it removes and the words it saves, low-loss cuts first. The author picks which
   lists or rows to take (a multiple-choice question works well), and the next rewrite applies
   them. Never meet the target by dropping a point the author decided. Cut repetition,
-  scaffolding and second examples first. A cut that removes a number or a citation is proposed to the author,
+  scaffolding and second examples first. **Protected hedges** survive every cut and the
+  abstract: before cutting, mark each hedge whose removal would strengthen a claim beyond its
+  evidence ("in the measured configuration", "suggests"), and keep it. A cut that removes a number or a citation is proposed to the author,
   never made silently.
 - Estimate page counts in the venue's own template, not from word counts alone: tables and
   figures change the answer.

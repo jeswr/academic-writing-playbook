@@ -3,6 +3,21 @@
 Record each change to the playbook: what changed, why, and which paper it came from. Never
 renumber rules or words-to-cut IDs; mark withdrawn ones instead.
 
+## 1.4.0 (14 December 2026)
+
+- **Outside tools** (new `rules/outside-tools.md`): a survey of published academic-writing skills,
+  plugins and review tools, mapped to the stages. Five are used, each in report-only mode: a
+  reference lookup (Stages 6 and 9), agent-style's mechanical audit (Stages 5, 6a and 6c),
+  OpenAIReview as a passage-level critic (Stage 8), the `paper-critique` claim-verdict format
+  (Stage 8 claim ledger) and a simulated reviewer panel bound to the venue's criteria (Stage 7).
+  Rules: findings go into the masters, simulated scores and verdicts are discarded, the critic's
+  vendor differs from the writer's, authors consent before a draft leaves, and findings from
+  several critics are deduplicated before triage. Pipelines that write the paper, polishers that
+  edit it and rewriters aimed at AI detectors are not used, because each would replace the
+  masters. Added after the author asked which existing academic-writing skills to bring in.
+- **Protected hedges** (Stage 9): before cutting to length, mark each hedge whose removal would
+  strengthen a claim beyond its evidence, and keep it in the body and the abstract.
+
 ## 1.3.0 (14 December 2026)
 
 - **Merge stage** (new optional Stage 6c and `prompts/merge-drafts.md`): once content has settled,
