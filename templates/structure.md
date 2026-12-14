@@ -76,6 +76,12 @@ Source: <meeting notes or comments; verbatim copy in raw-context/>.
 
 ### 1. <Section heading, at most six words>
 
+<!-- An introduction usually makes three moves (Swales, Genre Analysis, 1990): establish the
+     territory (why the area matters to this venue's reader), establish the gap (what existing
+     work does and where it stops, said by what it covers), and occupy the gap (what this paper
+     contributes, how, and what it shows). Use them as the introduction's content points unless
+     the author decides otherwise. -->
+
 - **Purpose**: <one line: what this section establishes. This becomes its first sentence.>
 - <Content point> `<evidence tag>`
 - <Content point> `<evidence tag>`

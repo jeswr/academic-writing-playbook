@@ -56,6 +56,9 @@ and the task is more than a one-off edit, offer to create them from the playbook
   (`tools/llm_call.py`). Grow the record with every new kind of slip.
 - Critique comes from a model from a different vendor than the writer, in a fresh chat
   (`prompts/cold-critic.md`); triage findings with `prompts/apply-critique.md`.
+- Outside writing skills and review tools only report: their findings go into the masters, their
+  scores are ignored, and none writes or rewrites a draft. Which ones, and where:
+  `rules/outside-tools.md`.
 - Publish every working draft where reviewers can read and comment on it. Check a shared document
   for open comments before writing to it, and tell the author about them; add a new tab or
   version, never replace one.

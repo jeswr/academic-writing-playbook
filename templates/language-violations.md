@@ -255,6 +255,13 @@ Each entry gives **What** (the violation), **Spot** (a test or a search), **Exam
 **Example.**
 - Before: "A follower cannot accept writes." The sentence does not say whether a follower is unable to or is forbidden to. Fix, if the protocol sets the rule: "The protocol forbids a follower to accept writes."
 
+### M24. Two sentences placed as if one supports the other
+**What.** Two adjacent sentences sit as cause and effect, claim and evidence, or claim and limit, with no connective, and the evidence does not support the relation a reader infers.
+**Spot.** Between each pair of adjacent sentences, try the connective the order implies: "because", "so", "although", "therefore". If it is true, leave the pair or add it. If it is false, separate the sentences or state the relation the evidence does support.
+**From.** Gopen and Swan (the reader infers the link from position); academic-research-skills writing quality check.
+**Example.**
+- Before: "The cache holds the last 1,000 results. Query latency fell by half." The order implies that the cache caused the fall. Fix, if only the cache changed: "After the cache was added, query latency fell by half." [check: what else changed]
+
 ---
 
 ## T. Terms and words
@@ -456,6 +463,13 @@ Most entries in the other families test a sentence. The entries in this family t
 **From.** Gopen and Swan (a connective states the relation the reader needs); Williams.
 **Example.**
 - Before: "However," opens the limitations paragraph in all six subsections of a survey. In one subsection the paragraph before reports no strength of the method: "However, the method needs labelled data." Fix: "The method needs labelled data."
+
+### P5. A paragraph that could appear unchanged in another paper
+**What.** A paragraph of general background, motivation or praise for the field says nothing that this paper's argument uses.
+**Spot.** Ask whether the paragraph could be pasted unchanged into another paper on the same topic. If so, name what this paper needs from it: a definition, background the reader needs for a later section, a required statement, or a step in the argument. If nothing, cut it; if something, rewrite it around that need.
+**From.** academic-research-skills writing quality check ("paragraph that does no work for this paper").
+**Example.**
+- Before: an introduction opens with "Data privacy has become increasingly important in recent years." Fix: open with the specific privacy problem the paper solves, for example what a verifier learns today when it checks a credential.
 
 ---
 
