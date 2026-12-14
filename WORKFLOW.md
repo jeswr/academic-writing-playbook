@@ -73,7 +73,10 @@ summaries in separate files that say they are summaries. Raw context is private 
 made once can vanish while an idea they questioned survives. Start the **comment register**
 ([template](templates/comment-register.md)), `raw-context/comment-register.md`: one row per
 comment, instruction or reply, from every draft, document and conversation, with its verbatim
-extract, its status (handled, open or superseded) and where it was treated. The register is a
+extract, the draft it was made on and the model that wrote that draft, its status (handled, open
+or superseded) and where it was treated. Provenance matters because a comment on one writer's
+text may be about that writer's habits rather than the content: triage each as a rule for every
+writer or a style rule for that writer's brief only. The register is a
 master: it grows every round and is never pruned.
 
 Keep the **evidence** the paper rests on in `evidence/`: measurement outputs, reports, logs and

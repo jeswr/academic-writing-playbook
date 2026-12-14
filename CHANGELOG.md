@@ -11,6 +11,9 @@ renumber rules or words-to-cut IDs; mark withdrawn ones instead.
   each as a new full version with a change note, shown to the author as a commented suggestion.
   Replaces the earlier rule that any later comment sent a passage back for rewriting. Added after
   the author asked that approved sections stop being regenerated each round.
+- **Comment provenance**: the comment register records the draft each comment was made on and the
+  model that wrote it, so a comment on one writer's style goes to that writer's brief only
+  (WORKFLOW, "Audit the comments"; `templates/comment-register.md`).
 
 ## 1.4.0 (14 December 2026)
 
