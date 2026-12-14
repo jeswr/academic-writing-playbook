@@ -33,6 +33,7 @@ content settles.
 | 6. Generate a full draft | Writer | Drafting brief and the master documents; never an earlier draft | `drafts/<date>/paper.md`, `notes.md` |
 | 6a. Language review | Orchestrator, then language reviewer from another vendor | The new draft, the language-violations record | `style/language-reviews/<date>/`, the reviewed draft, new record entries |
 | 6b. Two writers (optional) | Two writers from different vendors, each critiqued by the other's vendor | The same brief and masters | Two drafts side by side; the author picks a base |
+| 6c. Merge the two drafts (optional, last) | Both vendors as blind judges, orchestrator, one writer for the seams | Both drafts, their reviews, goals, skeleton | `drafts/<date>-merge/`: merge table, merged draft, seam log |
 | 7. Review round | Author, co-authors, critics; orchestrator folds in | The draft | Comment register, then updates to the masters and the author-edits log |
 | 8. Precision editing | Writer as editor, critic from another vendor | Settled draft | Revised sections, change logs, `[AUTHOR: ...]` questions |
 | 9. References and length | Orchestrator, author | Venue limits | Final reference list, supplement, length report |
@@ -271,7 +272,7 @@ errors of grammar and logic that the writer misses in its own text.
 
 1. **Language pass by the orchestrator.** Work through the language-violations record family by
    family, running each spot test against the draft ([prompt](prompts/language-review.md),
-   part A). Record every hit.
+   part A), then run every diagnostic in the forbidden-wording checklist. Record every hit.
 2. **Language review by a model from another vendor**, in a fresh context
    ([prompt](prompts/language-review.md), part B), with the draft and the record attached. Run it
    as a **bare API call** where you can ([`tools/llm_call.py`](tools/llm_call.py)): a coding-agent
@@ -303,9 +304,47 @@ writers from different vendors on the **same brief and the same masters**, indep
 draft gets its language review and a cold critique from the **other** vendor's model, so each
 critic reviews the writer it does not share a family with. Deliver the two drafts side by side,
 with the critiques and a short comparison judged against `goals.md`: which goals each meets, and
-where each is stronger. The author picks one as the base for the next round; good passages from
-the other enter the masters (as skeleton notes, decisions or forbidden-wording entries), never
-as pasted text.
+where each is stronger. While content is still moving, the author picks one as the base for the
+next round; good passages from the other enter the masters (as skeleton notes, decisions or
+forbidden-wording entries), never as pasted text. Once content has settled, merge them instead
+(Stage 6c).
+
+Ask each writer to mark every paragraph with its skeleton unit ID (an HTML comment such as
+`<!-- U3.2 -->`), so the two drafts can be aligned unit by unit.
+
+## Stage 6c. Merge the two drafts (optional, last)
+
+Two drafts from different writers are usually each better in different places. When content has
+settled (no open comment-register row would change a claim), merge them unit by unit instead of
+picking one. This is the last generation step before precision editing
+([prompt](prompts/merge-drafts.md)):
+
+1. **Align.** Map every paragraph of both drafts to its skeleton unit, from the unit markers.
+   A unit only one draft covers is flagged.
+2. **Judge blind, twice.** Give both drafts to a judge model from each vendor, labelled X and Y
+   in random order per unit, with the goals, the skeleton unit, the decisions and the
+   forbidden-wording checklist. For each unit the judge returns X, Y or *combine* (naming the
+   sentences to take from each) and a one-line reason, judged in this order: correct against
+   `evidence/` and the decisions; serves the unit's goal; covers its key points; breaks fewer
+   rules; shorter for the same content; joins its neighbours. Where the two judges agree, the
+   verdict stands; where they disagree, the orchestrator decides with a reason, and the author
+   sees those rows first.
+3. **Record** every verdict in `drafts/<date>-merge/merge-table.md` (unit, choice, both
+   judges' reasons, the decision). The author can override any row.
+4. **Assemble mechanically.** Copy each chosen paragraph byte for byte into one file with a
+   script, in skeleton order. Only *combine* units are written anew: one writer writes that
+   paragraph from its two candidates and the unit's key points, adding nothing.
+5. **Seam pass.** One writer edits only the joins: transitions between units from different
+   drafts, one term per concept against the glossary, each definition moved to its first use,
+   cross-references, numbering, figure and table references, and facts stated twice
+   ([R8](rules/prose-rules.md)). Every change goes in `seam-log.md` with a rule code; no new
+   claim, number or citation.
+6. **Check** as for any draft: the masters coverage check, the language review (Stage 6a), a cold
+   critique from the vendor that did not run the seam pass, and the length script.
+7. **Feed back.** Paragraphs the author confirms become stable-text candidates, and the reasons
+   one draft won become forbidden-wording entries or style-guide rules. If content changes after
+   the merge, return to the masters and regenerate: the merge never becomes a draft that later
+   drafts are edited from.
 
 ## Publishing to shared documents
 

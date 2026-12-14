@@ -11,6 +11,14 @@
 - A **diagnostic** finds candidates (a word to search for, or a test to apply to each sentence).
 - A **transformation** says how to rewrite. Apply the transformation, never a synonym swap.
 - An entry may name when it does not apply.
+- Public catalogues of machine-writing patterns are a good source of diagnostics: Wikipedia's
+  "Signs of AI writing" and the open-source "humanizer" skill built on it list patterns such as
+  "not X but Y" contrasts, forced triads, stacked qualifiers, inflated significance, vague
+  attribution, staged run-ups and writing about the document instead of its subject. Copy a
+  pattern here when it appears in a draft, with the paper's own transformation. Do not take a
+  catalogue's rewriting advice wholesale: academic prose keeps calibrated hedges, precise
+  technical words that such lists flag, passive voice where the field expects it, and no first
+  person or informality the venue does not use. Never add a fact a source does not support.
 
 ## Words
 

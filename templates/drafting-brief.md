@@ -82,7 +82,8 @@ for one: every fact, number, quotation and reference is in the files below.
 
 Write to `drafts/<date>/`:
 
-1. `paper.md`: the draft, in this layout: `# Title`, author line,
+1. `paper.md`: the draft, with each paragraph preceded by its skeleton unit ID as an HTML comment
+   (`<!-- U3.2 -->`), in this layout: `# Title`, author line,
    `## Abstract`, `## Key points`, numbered `##` sections, figure placeholders and captions as `>`
    blocks, tables in pipe syntax, `## References`.
 2. <`online-supplement.md`: the web sources, cited as [S1], [S2], ...>
