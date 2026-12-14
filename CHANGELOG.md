@@ -3,6 +3,18 @@
 Record each change to the playbook: what changed, why, and which paper it came from. Never
 renumber rules or words-to-cut IDs; mark withdrawn ones instead.
 
+## 1.3.0 (14 December 2026)
+
+- **Merge stage** (new optional Stage 6c and `prompts/merge-drafts.md`): once content has settled,
+  two drafts from different writers are merged unit by unit instead of one being picked. Two blind
+  judges, one per vendor, choose per skeleton unit with reasons in a merge table; chosen
+  paragraphs are copied byte for byte; only combined units and the seams are written; then the
+  usual checks. Writers mark each paragraph with its skeleton unit ID. Added because each of two
+  drafts was better in different places.
+- **Machine-writing pattern catalogues** as a source of forbidden-wording diagnostics
+  (`templates/forbidden.md`), with the academic exceptions; the language pass now runs the
+  forbidden-wording checklist too. Rewriting tools built to pass AI detectors are not adopted.
+
 ## 1.2.0 (14 December 2026)
 
 Generalised from later use of the method:
