@@ -28,7 +28,7 @@ content settles.
 | 2. Ask the author | Orchestrator | Raw context | Numbered questions; answers saved verbatim |
 | 2a. Write the goals | Orchestrator, then author | The author's own statement of what the paper must achieve | `goals.md` |
 | 3. Map problems to solutions | Writer, then author | Raw context, answers | `raw-context/problem-solution-map.md` |
-| 4. Agree the structure and skeleton | Writer, then author | All of the above | `structure.md`, then `skeleton.md` |
+| 4. Agree the structure and skeleton | Writer, critic from another vendor, then author | All of the above | `structure.md`, then `skeleton.md` |
 | 5. Build the style files | Writer | Structure, sample of venue articles, author's edits | `style/style-guide.md`, `style/terminology.md`, `style/tightenings.md`, `style/language-violations.md`, `style/forbidden.md` |
 | 6. Generate a full draft | Writer | Drafting brief and the master documents; never an earlier draft | `drafts/<date>/paper.md`, `notes.md` |
 | 6a. Language review | Orchestrator, then language reviewer from another vendor | The new draft, the language-violations record | `style/language-reviews/<date>/`, the reviewed draft, new record entries |
