@@ -42,9 +42,9 @@ return the summary the brief asks for.
    - tell the author it is ready, with the link, the word count and the decisions they need to
      make.
 
-For two writers (Stage 6b), launch both with the same brief, each in its own folder
-(`drafts/<date>-a/`, `drafts/<date>-b/`), and have each draft critiqued by the other vendor's
-model.
+Then run the blind review ([blind-review.md](blind-review.md)) and the revision
+([revise-within-budget.md](revise-within-budget.md)) before the language review: Stage 6 of the
+workflow. One writer only: two writers with a merge were withdrawn in 1.6.0.
 
 Never patch a content problem in the new draft by hand. Record it in the masters for the next
 regeneration. Small mechanical fixes (a broken reference number, a typo) are fine.

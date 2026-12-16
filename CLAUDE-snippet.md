@@ -18,8 +18,14 @@ any work on the paper.
 - Style files: `paper/style/style-guide.md`, `paper/style/terminology.md` (one concept, one term),
   `paper/style/tightenings.md` (words to cut). The author's own wording:
   `paper/raw-context/author-edits.md`; reuse it where it fits.
-- Full drafts and big rewrites: the strongest writer model at its highest effort, with a brief from
-  `writing-playbook/templates/drafting-brief.md`. Output to `paper/drafts/<date>/`.
+- Full drafts and big rewrites: the write, review, revise loop (`writing-playbook/WORKFLOW.md`
+  Stage 6). Hard word budgets per skeleton unit first; one writer model at its highest effort,
+  with a brief from `writing-playbook/templates/drafting-brief.md`; a blind review by a model
+  from another vendor under `paper/style/reviewer-persona.md`; a revision that stays within
+  budget and no longer than the draft (`writing-playbook/tools/check_budget.py`); at most two
+  rounds. Output to `paper/drafts/<date>/`. The orchestrator writes no text the author reads.
+- Design-level questions (claim, structure, scope) go to <the design model> before anyone
+  decides; the decision log records its view.
 - Editing, tightening, revising, cutting or critiquing prose: read
   `writing-playbook/rules/editing-module.md` completely and follow it exactly.
 - After every full rewrite and before publishing: a language review. First a pass against

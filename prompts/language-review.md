@@ -3,8 +3,9 @@
 Stage 6a of the [workflow](../WORKFLOW.md#stage-6a-language-review): every full rewrite gets a
 language review before anyone reads it. It has two parts, run in order: a pass by the
 orchestrator against the paper's language-violations record (part A), then an independent review
-by a model from a different vendor than the writer, in a fresh context (part B). We used Claude
-Opus for part A and GPT-6.2 Astra at high reasoning effort for part B. The findings of both are
+by a model from a different vendor than the writer, in a fresh context (part B). Current models are in
+the [README's model roles](../README.md#model-roles); paste the paper's
+[reviewer persona](../templates/reviewer-persona.md) at the top of part B. The findings of both are
 triaged like a critic's ([apply-critique.md](apply-critique.md)).
 
 Save everything for one draft in `style/language-reviews/<draft date>/`: the brief as sent, the

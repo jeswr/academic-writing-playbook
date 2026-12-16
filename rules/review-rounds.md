@@ -2,7 +2,7 @@
 
 A review round takes one published draft, collects every kind of feedback on it, and folds each
 item into the file where it belongs. The draft itself is never patched during the content phase:
-the next draft is regenerated from the updated structure ([workflow, Stage 6](../WORKFLOW.md#stage-6-generate-a-full-draft)).
+the next draft is regenerated from the updated structure ([workflow, Stage 6](../WORKFLOW.md#stage-6-write-review-revise)).
 
 ## Who reviews, and how
 
@@ -10,6 +10,7 @@ the next draft is regenerated from the updated structure ([workflow, Stage 6](..
 |---|---|---|---|
 | The author | Every draft | Comments and suggested edits in the shared document | Comments; hand edits |
 | Co-authors, supervisors | Milestone drafts | Meeting, document comments | Feedback logged verbatim |
+| Blind reviewer (another vendor's model) | Every draft, before revision | [prompts/blind-review.md](../prompts/blind-review.md) under the [reviewer persona](../templates/reviewer-persona.md), in a fresh context, not told who wrote the text | Findings with replacement text or "delete"; the writer revises within budget |
 | Cold critic (another vendor's model) | Wording phase, per section | [prompts/cold-critic.md](../prompts/cold-critic.md) in a fresh chat | A ranked report; no rewrites |
 | Orchestrator's language pass | Every full rewrite, before publishing | [prompts/language-review.md](../prompts/language-review.md), part A, against the language-violations record | Every hit, by record entry, with a fix |
 | Language reviewer (another vendor's model) | Every full rewrite, after the orchestrator's pass, before publishing | [prompts/language-review.md](../prompts/language-review.md), part B, in a fresh context, as a bare API call where possible | New slips, disagreements with the record, missing types, top five changes |
@@ -18,11 +19,11 @@ the next draft is regenerated from the updated structure ([workflow, Stage 6](..
 ### Why a different vendor
 
 The writer and the critic must not share blind spots. A model reviewing text written by its own
-family tends to accept the same overclaims and the same favourite constructions. We ran the writer
-on Claude and the critic and language reviewer on GPT (GPT-6.2 Astra at Ultra effort for cold
-critique; GPT-6.1 Sol and GPT-6.2 Astra for language reviews). The reverse also works: when GPT
-drafts something, Claude reviews it. This Claude-to-GPT cross-review is the default for any text
-that matters.
+family tends to accept the same overclaims and the same favourite constructions, and rates its
+own family's text more highly ([Wataoka et al., 2024](https://arxiv.org/abs/2410.21819)). Up to
+version 1.5.0 we ran the writer on Claude and the critics on GPT; since 1.6.0 GPT writes and
+Claude reviews (the [README's model roles](../README.md#model-roles)). Either direction works; the
+reviewer is always the other vendor, and is not told which model wrote the text.
 
 Run the critic in a **fresh chat** with only the facts and the section. A critic that has seen the
 drafting conversation inherits its assumptions.

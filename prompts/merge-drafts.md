@@ -1,4 +1,9 @@
-# Merge two drafts
+# Merge two drafts (withdrawn)
+
+> **Withdrawn in 1.6.0 (16 December 2026).** Judged merges of two writers' drafts made text
+> longer and less informative per sentence. Use the
+> [write, review, revise loop](../WORKFLOW.md#stage-6-write-review-revise) instead. This prompt
+> is kept so that papers whose logs cite it still make sense.
 
 Stage 6c of the [workflow](../WORKFLOW.md). Use it when two writers from different vendors have
 written from the same masters and content has settled. Every paragraph of both drafts carries its

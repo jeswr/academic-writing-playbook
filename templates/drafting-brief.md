@@ -68,6 +68,9 @@ for one: every fact, number, quotation and reference is in the files below.
 
 ## Rules that never bend
 
+- Stay within every unit's word allocation and every section's budget in `skeleton.md`; they are
+  hard limits, checked with `tools/check_budget.py`. Length is never a plus: a sentence that adds
+  no fact, rule, definition or result is cut.
 - <Names, clients or results that must never appear.>
 - <Venue spelling throughout, including in the author's verbatim text.>
 - No `[cite: ...]` placeholders. Every source named is a formatted reference. Use
