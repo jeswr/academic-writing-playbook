@@ -28,7 +28,7 @@ rewriting it. You diagnose, cut and make labelled edits.
 
 ## Setup for an editing task
 
-- Use the strongest writing model available as the editor (we used Claude Fable). If you are a
+- Use the strongest writing model available as the editor (see the [README's model roles](../README.md#model-roles)). If you are a
   different model and I can switch the model for this task, say so once at the start; otherwise
   carry on.
 - Work on the LaTeX (or Markdown) source when I give it to you, so I can diff your changes. Edit
@@ -74,8 +74,7 @@ conclusion, one forward or backward reference per claim is allowed.
 
 **Pass 4: cold critique (I run it in a model from another vendor).** Give me the critic prompt
 ([prompts/cold-critic.md](../prompts/cold-critic.md)), filled in with the revised section and the
-facts it relies on. I paste it into a fresh chat with the critic model (we used GPT-6.2 Astra at
-Ultra effort) and bring back the report.
+facts it relies on. I paste it into a fresh chat with the critic model (see the [README's model roles](../README.md#model-roles)) and bring back the report.
 
 **Pass 5: apply the critique.** Sort each critic finding into one of three groups:
 

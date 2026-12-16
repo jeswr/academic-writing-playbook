@@ -4,8 +4,8 @@
 Usage:
     python3 -I check_conservation.py before.md after.md [--terms FILE] [--strict]
 
-Use it wherever a text is edited instead of regenerated: the language fixes of Stage 6a, the
-combined units and seam pass of Stage 6c, and the sharpening pass of Stage 8. It compares the
+Use it wherever a text is edited instead of regenerated: each revision of the Stage 6 loop, the
+language fixes of Stage 6a, and the sharpening pass of Stage 8. It compares the
 two texts as multisets of tokens and prints every token that appears a different number of
 times. If both files carry skeleton unit markers (<!-- U3.2 -->), it compares unit by unit, and
 a unit found in only one file is reported.

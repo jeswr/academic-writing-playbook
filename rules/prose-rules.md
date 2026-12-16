@@ -250,7 +250,8 @@ repeat, with no pronoun whose noun is in another bullet.
 the reader needs to decode it (symbols, units). Method detail goes in the text, once. A column head
 is a term from the terminology document. A heading has at most six words, is a noun phrase or a
 claim true on its own, has no question and no colon, and headings at one level share a form.
-Never narrate a table in the text; state what it shows.
+Never narrate a table in the text; state what it shows. In a table that rates items, use symbols
+(✓, ✗, ∼) explained in the caption, not letter codes.
 
 **R25. A figure or table illustrates; it is not the thing.** Write "the architecture shown in
 Figure 1" or "the failures in Table 1", never "Figure 1 checks each message" or "the stores of

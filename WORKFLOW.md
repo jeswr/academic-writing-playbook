@@ -28,12 +28,11 @@ content settles.
 | 2. Ask the author | Orchestrator | Raw context | Numbered questions; answers saved verbatim |
 | 2a. Write the goals | Orchestrator, then author | The author's own statement of what the paper must achieve | `goals.md` |
 | 3. Map problems to solutions | Writer, then author | Raw context, answers | `raw-context/problem-solution-map.md` |
-| 4. Agree the structure and skeleton | Writer, critic from another vendor, then author | All of the above | `structure.md`, then `skeleton.md` |
+| 4. Agree the structure and skeleton | Writer, design model, critic from another vendor, then author | All of the above | `structure.md`, then `skeleton.md` with a word budget per unit |
 | 5. Build the style files | Writer | Structure, sample of venue articles, author's edits | `style/style-guide.md`, `style/terminology.md`, `style/tightenings.md`, `style/language-violations.md`, `style/forbidden.md` |
-| 6. Generate a full draft | Writer | Drafting brief and the master documents; never an earlier draft | `drafts/<date>/paper.md`, `notes.md` |
+| 6. Write, review, revise | One writer; a blind reviewer from another vendor | Drafting brief, the master documents and the budgets; never an earlier draft | `drafts/<date>/`: draft, reviews, revised draft, `notes.md` |
 | 6a. Language review | Orchestrator, then language reviewer from another vendor | The new draft, the language-violations record | `style/language-reviews/<date>/`, the reviewed draft, new record entries |
-| 6b. Two writers (optional) | Two writers from different vendors, each critiqued by the other's vendor | The same brief and masters | Two drafts side by side; the author picks a base |
-| 6c. Merge the two drafts (optional, last) | Both vendors as blind judges, orchestrator, one writer for the seams | Both drafts, their reviews, goals, skeleton | `drafts/<date>-merge/`: merge table, merged draft, seam log |
+| 6b, 6c. Two writers and merge | Withdrawn in 1.6.0 | | Replaced by the Stage 6 loop |
 | 7. Review round | Author, co-authors, critics; orchestrator folds in | The draft | Comment register, then updates to the masters and the author-edits log |
 | 8. Precision editing | Writer as editor, critic from another vendor | Settled draft | Revised sections, change logs, `[AUTHOR: ...]` questions |
 | 9. References and length | Orchestrator, author | Venue limits | Final reference list, supplement, length report |
@@ -141,14 +140,20 @@ author reviews the structure and approves it before any full draft is written. A
 argument at this level is far cheaper than finding out in prose that a section argues the wrong
 thing.
 
+Design-level questions in this stage and later (what the paper claims, its structure, its scope,
+what a method should do) go to the **design model** ([model roles](README.md#model-roles)) for
+ideas before anyone decides, and the decision log records its view.
+
 Then the writer turns the structure into a **paragraph skeleton**, `skeleton.md`
 ([template](templates/skeleton.md)): every section broken into numbered paragraph units, each
 with its job, the goal it serves, the decisions it applies, the terms it uses for the first time,
-its key points as notes (not sentences) with the evidence for each, and its share of the space
-budget. A unit that serves no goal is cut; a goal with no unit is a gap to raise with the author.
-Material the paper is still waiting for (a result, a figure) gets a placeholder that says what it
-waits for: `[Waiting for: <what>, <from whom or which run>]`. Before each regeneration, check the
-skeleton against the goals, the decision log and every open comment-register row.
+its key points as notes (not sentences) with the evidence for each, and its word allocation.
+The allocations are hard budgets, set before any prose, and sum to at most the section's budget
+([Stage 6](#stage-6-write-review-revise)). A unit that serves no goal is cut; a goal with no
+unit is a gap to raise with the author. Material the paper is still waiting for (a result, a
+figure) gets a placeholder that says what it waits for:
+`[Waiting for: <what>, <from whom or which run>]`. Before each regeneration, check the skeleton
+against the goals, the decision log and every open comment-register row.
 
 ## Stage 5. Build the style files
 
@@ -224,7 +229,7 @@ them. Four rules follow:
 2. **Frozen sections are the one exception.** When the author says a section, paragraph, table or
    caption is good, it is frozen: its exact text goes in `stable/<id>-v1.md`, with a row in
    `stable-text.md` giving the source, the approving message and a digest. Every later draft,
-   writer, merge and editing pass copies it byte for byte. A frozen section changes only for a
+   writer and editing pass copies it byte for byte. A frozen section changes only for a
    strong reason: a factual or technical error, a new result or decision it must state, a term
    change that would otherwise leave the paper inconsistent, or a cut the page limit forces after
    cuts elsewhere. Style preference is never a reason. Each change is a new full version
@@ -238,10 +243,61 @@ them. Four rules follow:
    row is reflected in the new text (record reflected, partly or missing in the register's
    coverage table); anything missing goes back into the masters, not into a patch.
 
-## Stage 6. Generate a full draft
+## Stage 6. Write, review, revise
 
-The orchestrator writes a drafting brief ([template](templates/drafting-brief.md);
-[prompt](prompts/full-rewrite.md)) and the writer generates the **whole paper from scratch**:
+One writer generates the text from the masters, within a word budget set beforehand; a reviewer
+from another vendor reviews it blind as a demanding academic reviewer; the same writer revises
+within the budget. No judge chooses between versions and no merge step combines them.
+
+1. **Budget.** Before anyone writes, each skeleton unit has its word allocation (Stage 4). To
+   rewrite an existing text whose facts are not all in the masters (a long draft, a
+   specification), the writer first turns it into a facts sheet and a budgeted outline
+   ([prompt](prompts/budgeted-outline.md)), which then replace the old text as the master. When
+   the author says a text is too long, start at about half its current length.
+2. **Draft.** The orchestrator writes a drafting brief ([template](templates/drafting-brief.md);
+   [prompt](prompts/full-rewrite.md)), and one writer generates the **whole paper, or one section,
+   from scratch**, within budget (details below).
+3. **Blind review.** A model from another vendor, in a fresh context and not told who wrote the
+   text, reviews the draft against the masters under the paper's
+   [reviewer persona](templates/reviewer-persona.md) ([prompt](prompts/blind-review.md)). It
+   scores nothing and rewrites nothing: it lists unclear sentences, vague terms, buried points,
+   sentences that carry no new information, forbidden patterns and correctness problems, each with
+   replacement text or "delete". Length is never a plus.
+4. **Revise.** The writer applies the findings ([prompt](prompts/revise-within-budget.md)). The
+   revision stays within each section's budget and is no longer than the draft, so every
+   clarification is paid for with a cut. A finding that would change a claim goes to the author
+   as a question. [`tools/check_budget.py`](tools/check_budget.py) and
+   [`tools/check_conservation.py`](tools/check_conservation.py) check each revision. At most two
+   review rounds.
+5. **Check and publish**: the length script, the searches, the language review (Stage 6a), then
+   publishing (below).
+
+**Why this loop.** It replaces two writers with a judge-picked merge (Stages 6b and 6c, withdrawn
+in 1.6.0), which made text longer and less informative per sentence:
+
+- Language-model judges and reward models prefer longer answers
+  ([Zheng et al., 2023](https://arxiv.org/abs/2306.05685);
+  [Saito et al., 2023](https://arxiv.org/abs/2310.10076);
+  [Chen et al., 2024](https://arxiv.org/abs/2402.10669)), and optimising against such a scorer
+  lengthens output ([Singhal et al., 2024](https://arxiv.org/abs/2310.03716)). In our use, judged
+  merges and uncapped critique-and-revise rounds both grew the text, and the author found too
+  little information per sentence. So the reviewer is told that length is never a plus, and
+  length is enforced by a word count, not by judgement.
+- A model rates text from its own family more highly
+  ([Wataoka et al., 2024](https://arxiv.org/abs/2410.21819)), so the reviewer comes from another
+  vendor and is not told who wrote the text.
+- A word budget per section, set before drafting, is a prompt-level length control that works
+  ([Akinfaderin et al., 2025](https://arxiv.org/abs/2511.01807)). In our use, a rewrite with no
+  budget cut only about a fifth, whichever model wrote it.
+- One writer working from the masters keeps the rule of rewriting from the masters, and the facts
+  sheet or skeleton makes completeness checkable.
+
+**The orchestrator writes no text.** Every piece of text the author will read, even a
+one-sentence fix, comes from the writer and goes through the review. The orchestrator writes
+briefs, keeps the masters current and runs the checks; it may fix only mechanical slips (a broken
+reference number, a typo).
+
+The drafting step in detail:
 
 - Inputs, in a fixed reading order: the goals, the structure (source of truth), the skeleton,
   the comment register, the style guide, the terminology, the forbidden-wording checklist, the
@@ -297,13 +353,16 @@ errors of grammar and logic that the writer misses in its own text.
    harness wraps the model in instructions written for code, which can blunt its ear for prose.
    Log the cost of every call. Ask the reviewer also for disagreements with the record (examples
    that are not real slips, or fixes that are wrong) and for missing types drawn from named
-   writing frameworks.
+   writing frameworks. Paste the paper's [reviewer persona](templates/reviewer-persona.md) at the
+   top. The Stage 6 reviewer can run this part in the same call, as long as the review stays
+   blind.
 3. **Triage and apply** ([prompt](prompts/apply-critique.md)). Language fixes are wording, so
-   they are applied to the new draft before it is published; this is the one place a generated
-   draft is edited in place. A fix keeps every claim, number, citation and decided term, and the
-   strength of every claim. Run [`tools/check_conservation.py`](tools/check_conservation.py) on
-   the draft before and after the fixes, with the glossary's terms, and account for each delta. Where a
-   fix would change a claim, it goes to the structure instead.
+   the writer applies them to the revised draft before it is published, with the
+   [revise prompt](prompts/revise-within-budget.md): the result stays within budget and no longer
+   than before. A fix keeps every claim, number, citation and decided term, and the strength of
+   every claim. Run [`tools/check_conservation.py`](tools/check_conservation.py) on the draft
+   before and after the fixes, with the glossary's terms, and account for each delta. Where a fix
+   would change a claim, it goes to the structure instead.
 4. **Grow the record.** Add each new type, correct entries the reviewers showed to be wrong, and
    save the full slip lists in `style/language-reviews/<date>/` for the next writer to read.
 5. If cuts are applied at the same time (Stage 9), keep the reviewed, uncut text as well
@@ -317,58 +376,16 @@ folder, not in a public repository.
 
 Then publish.
 
-## Stage 6b. Two writers (optional)
+## Stages 6b and 6c. Two writers and merge (withdrawn)
 
-When the stakes justify the cost (a first full draft, or a draft after a large change), run two
-writers from different vendors on the **same brief and the same masters**, independently. Each
-draft gets its language review and a cold critique from the **other** vendor's model, so each
-critic reviews the writer it does not share a family with. Deliver the two drafts side by side,
-with the critiques and a short comparison judged against `goals.md`: which goals each meets, and
-where each is stronger. While content is still moving, the author picks one as the base for the
-next round; good passages from the other enter the masters (as skeleton notes, decisions or
-forbidden-wording entries), never as pasted text. Once content has settled, merge them instead
-(Stage 6c).
-
-Ask each writer to mark every paragraph with its skeleton unit ID (an HTML comment such as
-`<!-- U3.2 -->`), so the two drafts can be aligned unit by unit.
-
-## Stage 6c. Merge the two drafts (optional, last)
-
-Two drafts from different writers are usually each better in different places. When content has
-settled (no open comment-register row would change a claim), merge them unit by unit instead of
-picking one. This is the last generation step before precision editing
-([prompt](prompts/merge-drafts.md)):
-
-1. **Align.** Map every paragraph of both drafts to its skeleton unit, from the unit markers.
-   A unit only one draft covers is flagged.
-2. **Judge blind, twice.** Give both drafts to a judge model from each vendor, labelled X and Y
-   in random order per unit, with the goals, the skeleton unit, the decisions and the
-   forbidden-wording checklist. For each unit the judge returns X, Y or *combine* (naming the
-   sentences to take from each) and a one-line reason, judged in this order: correct against
-   `evidence/` and the decisions; serves the unit's goal; covers its key points; breaks fewer
-   rules; shorter for the same content; joins its neighbours. Where the two judges agree, the
-   verdict stands; where they disagree, the orchestrator decides with a reason, and the author
-   sees those rows first. For "breaks fewer rules", give the judges the per-rule counts of a
-   mechanical audit of both drafts (`agent-style review --compare`,
-   [outside tools](rules/outside-tools.md)).
-3. **Record** every verdict in `drafts/<date>-merge/merge-table.md` (unit, choice, both
-   judges' reasons, the decision). The author can override any row.
-4. **Assemble mechanically.** Copy each chosen paragraph byte for byte into one file with a
-   script, in skeleton order. Only *combine* units are written anew: one writer writes that
-   paragraph from its two candidates and the unit's key points, adding nothing.
-5. **Seam pass.** One writer edits only the joins: transitions between units from different
-   drafts, one term per concept against the glossary, each definition moved to its first use,
-   cross-references, numbering, figure and table references, and facts stated twice
-   ([R8](rules/prose-rules.md)). Every change goes in `seam-log.md` with a rule code; no new
-   claim, number or citation. Run [`tools/check_conservation.py`](tools/check_conservation.py)
-   on the assembled file before and after the seam pass, and on each combined unit against its
-   two candidates.
-6. **Check** as for any draft: the masters coverage check, the language review (Stage 6a), a cold
-   critique from the vendor that did not run the seam pass, and the length script.
-7. **Feed back.** Sections the author confirms are frozen (rule 2 above), and the reasons
-   one draft won become forbidden-wording entries or style-guide rules. If content changes after
-   the merge, return to the masters and regenerate: the merge never becomes a draft that later
-   drafts are edited from.
+Withdrawn in 1.6.0 (16 December 2026). Two writers from different vendors wrote from the same
+masters, the author picked a base or blind judges merged the drafts unit by unit, and a seam pass
+joined them. The judges favoured the longer candidate, each combined unit and seam added words,
+and the result carried little information per sentence; the author also stopped wanting to choose
+between versions. The [Stage 6 loop](#stage-6-write-review-revise) replaces both. The full text of
+these stages is in version 1.5.0 of this file, and
+[`prompts/merge-drafts.md`](prompts/merge-drafts.md) is kept, marked withdrawn, for papers whose
+logs cite it.
 
 ## Publishing to shared documents
 
@@ -410,10 +427,17 @@ verbatim; then each kind has one destination:
 | A section the author says is good | Frozen: `stable/<id>-v1.md` and a row in the stable-text register; later changes only as versioned, commented suggestions |
 | Co-author or supervisor feedback | Logged verbatim in raw context, then added at the top of the decision log as entries that win over the outline |
 | Cold critique or language review from another model | Triaged as in [`rules/review-rounds.md`](rules/review-rounds.md); accepted points go to the masters or style files |
+| A comment on what a specified method, format or measurement does | Also its specification's or evidence's owner, down and back up, as in [`rules/keeping-in-sync.md`](rules/keeping-in-sync.md) |
 | A report from an outside tool, including a simulated reviewer panel | Its findings, deduplicated with the other critics', triaged the same way; its scores and verdict are discarded ([`rules/outside-tools.md`](rules/outside-tools.md)) |
 
 Before co-authors read a draft, a simulated reviewer panel bound to the venue's review criteria
 can add one round of findings ([outside tools](rules/outside-tools.md)); its scores are ignored.
+
+**Be ready to restructure.** After each round of the author's comments, ask whether the
+structure as a whole still serves the goals, not only whether the commented passages need
+changing. When the author says the paper talks around its point, have the writer and the design
+model re-derive the structure from the goals, as alert to what to cut (anything that detracts from
+the one message) as to what to add, and agree it before the next draft.
 
 Comments on the draft never become patches to the draft. Comments that arrive while a rewrite
 is running go into the structure straight away (Stage 6). When the round is folded in, go back
@@ -434,8 +458,9 @@ Once the content is settled, switch from regeneration to editing. Follow
    [sharpening pass](rules/sharpening-pass.md). Every change carries a rule code; nothing is
    added. [`tools/check_conservation.py`](tools/check_conservation.py) on each section before and
    after shows any number, citation, hedge or term the edit lost.
-4. **Cold critique** by a model from another vendor ([prompt](prompts/cold-critic.md)), which
-   reports and never rewrites. A passage-level reviewer such as OpenAIReview, run on the same
+4. **Cold critique** by a model from another vendor ([prompt](prompts/cold-critic.md)), under
+   the paper's [reviewer persona](templates/reviewer-persona.md), which reports and never
+   rewrites. A passage-level reviewer such as OpenAIReview, run on the same
    vendor, can add findings ([outside tools](rules/outside-tools.md)); merge them before
    triage.
 5. **Triage** of each finding: fix now, ask the author, or reject with a reason
@@ -485,3 +510,25 @@ and its deadline, what each co-author is asked to read, and the venue's submissi
 Run the checklist at the end of the style guide, the searches, and the length script one last
 time. Confirm every "(excerpt)" claim about the venue on its live page. Disclose the use of
 generative AI in the way the venue's policy requires.
+
+## Specifications
+
+The same method writes a specification that a paper describes, with four differences:
+
+- **The facts sheet is the master.** A specification's content is its requirements, definitions,
+  tables and algorithms, so the writer first lists them as facts, each requirement with its
+  identifier and keyword, and the budgeted outline places each once
+  ([prompt](prompts/budgeted-outline.md)). A script checks that every requirement identifier is
+  placed or retired with a reason.
+- **Normative text states requirements only.** One requirement per identified paragraph, with
+  [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and
+  [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174) keywords in capitals only where they carry a
+  requirement. Informative sections say so once, at their start.
+- **Proofs stay out of normative text.** Proofs, security arguments and threat discussion go to a
+  separate informative document (a security analysis). Where a requirement rests on one, the
+  normative text gives the consequence in one sentence and cites that document.
+- **The reviewer's persona names the standards body**, and the gates add a compile, a
+  cross-document reference check and any machine checks of the examples.
+
+When the paper, its specifications and their code change in parallel, keep them in step with
+[`rules/keeping-in-sync.md`](rules/keeping-in-sync.md).

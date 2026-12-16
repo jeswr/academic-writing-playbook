@@ -1,9 +1,11 @@
 # Cold critic
 
 Pass 4 of the [editing module](../rules/editing-module.md). Paste into a **fresh chat** with a
-model from a different vendor than the writer (we used GPT-6.2 Astra at Ultra effort). Give it
-only the facts and the section: a critic that has seen the drafting conversation inherits its
-assumptions. Bring the report back for triage ([apply-critique.md](apply-critique.md)).
+model from a different vendor than the writer (current choice:
+[README's model roles](../README.md#model-roles)). Give it only the facts and the section: a
+critic that has seen the drafting conversation inherits its assumptions. Paste the paper's
+[reviewer persona](../templates/reviewer-persona.md) first. Bring the report back for triage
+([apply-critique.md](apply-critique.md)).
 
 ```
 You are a cold reviewer for a top computer science venue. Do not rewrite anything. Report only.

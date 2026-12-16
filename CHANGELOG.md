@@ -3,6 +3,40 @@
 Record each change to the playbook: what changed, why, and which paper it came from. Never
 renumber rules or words-to-cut IDs; mark withdrawn ones instead.
 
+## 1.6.0 (16 December 2026)
+
+- **Write, review, revise** (Stage 6, rewritten; new `prompts/budgeted-outline.md`,
+  `prompts/blind-review.md`, `prompts/revise-within-budget.md`, `templates/reviewer-persona.md`,
+  `tools/check_budget.py`): hard word budgets per skeleton unit, set before writing; one writer
+  drafts from the masters; a model from another vendor reviews blind, as a demanding academic
+  reviewer who judges clarity, precision and information per sentence and treats length as never
+  a plus; the writer revises, and each revision stays within budget and no longer than the draft,
+  so a clarification is paid for with a cut; at most two rounds. A long existing text or a
+  specification is first turned into a facts sheet and a budgeted outline. Added because judged
+  merges and critique loops lengthened the text and the author found little information per
+  sentence. Evidence: language-model judges prefer longer text (arXiv 2306.05685, 2310.10076,
+  2402.10669), optimising against such scorers lengthens output (2310.03716), models favour their
+  own family's text (2410.21819), and per-section budgets control length (2511.01807).
+- **Two writers and the merge stage withdrawn** (Stages 6b and 6c, `prompts/merge-drafts.md` kept
+  and marked withdrawn), replaced by the loop above.
+- **Reviewer persona** at the top of every reviewer, critic and judge brief, including the
+  language review and cold critique.
+- **Model roles**: GPT-6.3 Astra writes and is the design model (ideas on every design-level
+  question before deciding; every change passes it); Claude Fable 5.2 reviews; Claude Opus
+  orchestrates and writes no text the author reads (Stage 6). The roles of writer and critic are
+  reversed from 1.5.0; the reviewer is still always the other vendor.
+- **Restructure after comments** (Stage 7): after each round, ask whether the structure as a
+  whole still serves the goals, and re-derive it from the goals, alert to cuts, when the paper
+  talks around its point.
+- **Specifications** (new section at the end of `WORKFLOW.md`): the facts sheet is the master,
+  normative text states requirements only, and proofs and security arguments go to a separate
+  informative document with a one-sentence consequence and a citation in their place.
+- **Keeping in step** (new `rules/keeping-in-sync.md`): a dependency graph, ledger and checker
+  for a paper, its specifications, their code and the measurements; paper comments classified as
+  prose, claim or evidence, with claim and evidence comments flowing down to the specification,
+  code or measurements and back up into the masters; a daily sweep; freezes.
+- R24: rating tables use symbols with a key, not letter codes.
+
 ## 1.5.0 (14 December 2026)
 
 - **Section freeze** (Master documents rule 2, `templates/stable-text.md`): a section the author
