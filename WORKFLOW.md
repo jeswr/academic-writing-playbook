@@ -67,6 +67,8 @@ Collect everything the paper could draw on into `raw-context/` (template:
 
 Rules: quote the author word for word and keep their spelling. Append, never overwrite. Keep
 summaries in separate files that say they are summaries. Raw context is private working material.
+**Never move a file the author already has**: copy earlier drafts into `raw-context/`, and leave
+delivered files at their paths. A moved draft breaks the author's links and reads as a deletion.
 
 **Audit the comments before anything else.** Earlier rewrites lose comments: a point the author
 made once can vanish while an idea they questioned survives. Start the **comment register**
@@ -248,6 +250,15 @@ them. Four rules follow:
 One writer generates the text from the masters, within a word budget set beforehand; a reviewer
 from another vendor reviews it blind as a demanding academic reviewer; the same writer revises
 within the budget. No judge chooses between versions and no merge step combines them.
+
+**Running the writer.** Give each writer run its own workspace holding the masters and evidence
+only, never an earlier draft, so nothing leaks from old wording. Author comments that arrive
+while a run is going do not reach it: log them as usual and give them to the writer in a
+**revision brief** that names the register rows, run after the draft. If a run is cut off, start
+a new run in the same workspace that first finishes the old brief and then applies the new one,
+rather than starting over. When a fact depends on work still under way (a feature being built,
+a document under review), the writer leaves a marked placeholder sentence that reads correctly
+with a one-clause insertion, and a later brief fills it.
 
 1. **Budget.** Before anyone writes, each skeleton unit has its word allocation (Stage 4). To
    rewrite an existing text whose facts are not all in the masters (a long draft, a
@@ -484,6 +495,12 @@ Only now:
   abstract: before cutting, mark each hedge whose removal would strengthen a claim beyond its
   evidence ("in the measured configuration", "suggests"), and keep it. A cut that removes a number or a citation is proposed to the author,
   never made silently.
+- **Check references deterministically on every build** with
+  [`tools/check_refs.py`](tools/check_refs.py): every citation defined and every entry cited,
+  numbering without gaps, each DOI resolving with matching title, first author and year, entries
+  without a DOI found by title, and every URL answering. Entries no registry holds go in a
+  `ref-exceptions.json` that records how each was verified. Cite repository documents at a
+  commit, not a branch: a branch URL fails until the change merges and can drift after.
 - Estimate page counts in the venue's own template, not from word counts alone: tables and
   figures change the answer. For a LaTeX template, compile with `latexmk`, read the page count
   from the output, run `chktex`, and search the log for undefined references and citations

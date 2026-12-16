@@ -23,11 +23,20 @@ Look for, in this order:
 4. Information per sentence: announcements, restatements, summaries, empty hedges,
    scene-setting, rationale stated twice, any proof or argument beyond a one-sentence consequence
    with a citation. Fix: delete, or a shorter sentence.
-5. Forbidden patterns: <the paper's forbidden-wording checklist, or its top entries>.
+5. Duplication: every fact or explanation stated more than once. Give both locations and say
+   where it belongs; elsewhere it becomes a short forward reference or nothing.
+6. Negative framing: a sentence about what was not done, outside the limitations paragraph.
+   Fix: state what was done, or move the limit to the limitations paragraph as future work.
+7. Reimplementability: for each algorithm, procedure or rule set, name every term a reader
+   would need defined to reimplement it.
+8. Forbidden patterns: <the paper's forbidden-wording checklist, or its top entries>.
 
 The writer must stay within the word budget, so every fix that adds words names a cut that pays
 for it. No praise, no summary, no score.
 ```
+
+Withhold the paper's AI-use statement from the reviewer, so it cannot tell which models wrote
+the text, and tell it the statement was withheld so it does not report it as missing.
 
 The reviewer reports; it never rewrites the text. Its findings go to the writer
 ([revise-within-budget.md](revise-within-budget.md)), and the orchestrator keeps them in
