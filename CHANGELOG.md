@@ -3,7 +3,7 @@
 Record each change to the playbook: what changed, why, and which paper it came from. Never
 renumber rules or words-to-cut IDs; mark withdrawn ones instead.
 
-## 1.7.0 (16 December 2026)
+## 1.8.0 (18 December 2026)
 
 From the ESWC 2027 Concord paper.
 
@@ -22,6 +22,21 @@ From the ESWC 2027 Concord paper.
   brief, resuming a cut-off run, placeholders for facts that depend on work under way.
 - **Never move a delivered file** (Stage 1): moving an earlier draft broke the author's links and
   read as a deletion.
+
+## 1.7.0 (18 December 2026)
+
+- **Making the case** (prose rules R35 to R40, new section): lead with the gap that scale does
+  not close (why the problem remains as the obvious approach, such as a larger model, improves);
+  state novelty against the closest named work; give the reason behind any list of properties
+  or requirements; separate guarantees from their assumptions, threat model and non-goals; put
+  negative results in the results and abstract, not only in a closing limitations paragraph;
+  answer a comment by sharpening the sentence that should carry the point, not by adding one.
+  From a senior co-author's review of a vision paper, whose questions were these rather than
+  wording.
+- The blind review (`prompts/blind-review.md`, new item 4) and the cold critic
+  (`prompts/cold-critic.md`, new item 7; variant items renumbered 8 to 10) check R35 to R39.
+  The structure template's introduction note asks for the gap and the novelty in these terms.
+- `prompts/build-style-files.md` now names rules R1 to R40 (it still said R1 to R28).
 
 ## 1.6.0 (16 December 2026)
 

@@ -317,6 +317,57 @@ A placeholder never carries a guessed number.
 the libraries, provers, datasets and tools the system or the experiments depend on, at the point
 the paper relies on each ([R27](#front-matter-captions-tables-headings) for how).
 
+## Making the case
+
+These rules answer the questions a senior reviewer asks of any contribution: why the problem
+survives the obvious fix, what is new, why these parts, what is promised and where the method
+fails.
+
+**R35. Lead with the gap that scale does not close.** When the problem might seem to shrink as
+the obvious approach improves (larger models, more data, faster hardware), the introduction says
+why it remains: which property the improved approach still lacks, and why improving it does not
+supply that property.
+
+- Check: ask "would a stronger version of the obvious approach make this paper unnecessary?" The
+  introduction answers no, with a reason.
+
+**R36. State novelty against the closest work.** Name the closest existing work and say what this
+paper adds to it, in the abstract or the introduction. "We propose X" is not a novelty claim;
+"Y does A; X adds B, which Y cannot give because C" is. A combination of known parts is new only
+when the paper says what the combination gives that no part gave alone.
+
+- Check: a reader who knows the closest work can say, after the introduction, what is new.
+
+**R37. Give the reason behind a list.** Every list of properties, requirements, principles or
+categories comes with the idea that produces it (a model, a threat, a lifecycle, a definition),
+so the reader sees why these items and why no others. If the list is pragmatic, say so and say
+what it was chosen to cover.
+
+- Check: for each item ask "why this one?", and for the list "what is missing?". The text
+  answers both.
+
+**R38. Separate guarantees from their limits.** State what the method guarantees; then, apart,
+the assumptions it rests on (threat model, trusted parties, environment) and what it does not
+cover. Never put a guarantee and its hedge in one sentence where the reader cannot tell which
+holds ([R31](#writing-for-the-venues-reader) states each limit as a boundary).
+
+- Check: a reader can write, from the text, three lists: guarantees, assumptions, non-goals.
+
+**R39. Put negative results where readers look.** Failures, cases the method does not handle and
+results against the hypothesis go in the results, and in the abstract or conclusion when they
+bear on the claim, with how often and under which conditions they occur; never only in a closing
+limitations paragraph.
+
+- Check: a reader of the abstract and the results alone knows the main way the approach fails.
+
+**R40. Answer a comment by sharpening, not adding.** When a reader finds a point unclear,
+unconvincing or missing, first rewrite the sentence that should carry it. Add a sentence only
+when no existing one can, and pay for it with a cut
+([Stage 6 budgets](../WORKFLOW.md#stage-6-write-review-revise)).
+
+- Check: compare word counts before and after a revision round; every added word traces to a new
+  fact.
+
 ## References
 
 - No `[cite: ...]` placeholders in any draft an author will read. Every named source is a fully

@@ -80,7 +80,9 @@ Source: <meeting notes or comments; verbatim copy in raw-context/>.
      territory (why the area matters to this venue's reader), establish the gap (what existing
      work does and where it stops, said by what it covers), and occupy the gap (what this paper
      contributes, how, and what it shows). Use them as the introduction's content points unless
-     the author decides otherwise. -->
+     the author decides otherwise. The gap says why the obvious fix (a larger model, more data)
+     does not close it, and the contribution is stated against the closest named work
+     (prose rules R35, R36). -->
 
 - **Purpose**: <one line: what this section establishes. This becomes its first sentence.>
 - <Content point> `<evidence tag>`

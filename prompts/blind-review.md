@@ -20,16 +20,20 @@ Look for, in this order:
 2. Clarity: a sentence a reader must read twice; an undefined term; a buried point; a long noun
    stack or nested clause. Give the clearer sentence.
 3. Precision: a vague word, an ambiguous scope, "it" or "this" with two candidates.
-4. Information per sentence: announcements, restatements, summaries, empty hedges,
+4. The case (prose rules R35 to R39): the problem would vanish with a stronger version of the
+   obvious approach and the text does not say why it would not; novelty not stated against named
+   work; a list with no reason for its items; a guarantee mixed with its limits, or with no
+   stated assumptions; a negative result hidden or missing.
+5. Information per sentence: announcements, restatements, summaries, empty hedges,
    scene-setting, rationale stated twice, any proof or argument beyond a one-sentence consequence
    with a citation. Fix: delete, or a shorter sentence.
-5. Duplication: every fact or explanation stated more than once. Give both locations and say
+6. Duplication: every fact or explanation stated more than once. Give both locations and say
    where it belongs; elsewhere it becomes a short forward reference or nothing.
-6. Negative framing: a sentence about what was not done, outside the limitations paragraph.
+7. Negative framing: a sentence about what was not done, outside the limitations paragraph.
    Fix: state what was done, or move the limit to the limitations paragraph as future work.
-7. Reimplementability: for each algorithm, procedure or rule set, name every term a reader
+8. Reimplementability: for each algorithm, procedure or rule set, name every term a reader
    would need defined to reimplement it.
-8. Forbidden patterns: <the paper's forbidden-wording checklist, or its top entries>.
+9. Forbidden patterns: <the paper's forbidden-wording checklist, or its top entries>.
 
 The writer must stay within the word budget, so every fix that adds words names a cut that pays
 for it. No praise, no summary, no score.
