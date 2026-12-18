@@ -3,6 +3,26 @@
 Record each change to the playbook: what changed, why, and which paper it came from. Never
 renumber rules or words-to-cut IDs; mark withdrawn ones instead.
 
+## 1.8.0 (18 December 2026)
+
+From the ESWC 2027 Concord paper.
+
+- **Deterministic reference checks** (new `tools/check_refs.py`, Stage 9): run on every build;
+  fails on an undefined or uncited reference, a numbering gap, a DOI that does not resolve or
+  whose title, first author or year disagrees, an entry no registry finds, or a URL that does not
+  answer. Exceptions are recorded with how each was verified. Added because the author asked for
+  checks that do not depend on a model's judgement.
+- **Cite repository documents at a commit** (Stage 9): a branch URL fails until the change
+  merges.
+- **Blind review checks duplication, negative framing and reimplementability**
+  (`prompts/blind-review.md`), and the AI-use statement is withheld from the reviewer. Added after
+  the author found facts stated twice, sentences about what was not done, and an algorithm whose
+  terms (request, edit, edit failure) were undefined.
+- **Running the writer** (Stage 6): masters-only workspaces, late comments through a revision
+  brief, resuming a cut-off run, placeholders for facts that depend on work under way.
+- **Never move a delivered file** (Stage 1): moving an earlier draft broke the author's links and
+  read as a deletion.
+
 ## 1.7.0 (18 December 2026)
 
 - **Making the case** (prose rules R35 to R40, new section): lead with the gap that scale does
