@@ -37,7 +37,7 @@ read and comment on it.
 | Path | What it is |
 |---|---|
 | [`WORKFLOW.md`](WORKFLOW.md) | The end-to-end process, stage by stage, with who does what and which file each stage reads and writes. Start here. |
-| [`rules/prose-rules.md`](rules/prose-rules.md) | The writing rules: terms, concision, precision, argument flow, front matter, register. Each has a reason and a check you can run. |
+| [`rules/prose-rules.md`](rules/prose-rules.md) | The writing rules: terms, concision, precision, argument flow, front matter, register, making the case (why the problem survives the obvious fix, novelty, guarantees and limits, negative results). Each has a reason and a check you can run. |
 | [`rules/editing-module.md`](rules/editing-module.md) | The precision-editing module: claim ledger, structural cut, rule-labelled line edits, cold critique, triage. Applies only to editing prose, not drafting. |
 | [`rules/sharpening-pass.md`](rules/sharpening-pass.md) | A mechanical pass that makes one section as short as possible with the same meaning, verified by a before-and-after ledger. |
 | [`rules/review-rounds.md`](rules/review-rounds.md) | How review rounds run: language review, cross-model critique, author comments, co-author feedback, and how each is folded back in. |

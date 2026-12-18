@@ -26,7 +26,7 @@ Style guide:
 3. Record what the articles do: openings, where the thesis appears, signposting, paragraph and
    sentence shape, how terms are defined, use of "we", headings, captions, hedging, numbers.
 4. Diagnose the draft against the sample. Name the repeated facts with every location.
-5. Write rules R1 to R28 from prose-rules.md, adapted to this paper, each with a check and
+5. Write rules R1 to R40 from prose-rules.md, adapted to this paper, each with a check and
    before-and-after pairs quoted from the draft. Set the targets from the sample.
 6. Add a table reconciling the author's standing rules with the sample: which wins, and how.
 7. End with the checklist and the searches.
