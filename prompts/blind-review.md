@@ -20,10 +20,14 @@ Look for, in this order:
 2. Clarity: a sentence a reader must read twice; an undefined term; a buried point; a long noun
    stack or nested clause. Give the clearer sentence.
 3. Precision: a vague word, an ambiguous scope, "it" or "this" with two candidates.
-4. Information per sentence: announcements, restatements, summaries, empty hedges,
+4. The case (prose rules R35 to R39): the problem would vanish with a stronger version of the
+   obvious approach and the text does not say why it would not; novelty not stated against named
+   work; a list with no reason for its items; a guarantee mixed with its limits, or with no
+   stated assumptions; a negative result hidden or missing.
+5. Information per sentence: announcements, restatements, summaries, empty hedges,
    scene-setting, rationale stated twice, any proof or argument beyond a one-sentence consequence
    with a citation. Fix: delete, or a shorter sentence.
-5. Forbidden patterns: <the paper's forbidden-wording checklist, or its top entries>.
+6. Forbidden patterns: <the paper's forbidden-wording checklist, or its top entries>.
 
 The writer must stay within the word budget, so every fix that adds words names a cut that pays
 for it. No praise, no summary, no score.
